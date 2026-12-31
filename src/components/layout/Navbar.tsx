@@ -100,7 +100,6 @@ export function Navbar() {
     >
       <Container>
         <div className="flex h-16 items-center justify-between gap-4">
-          {/* Brand Logo */}
           <Link
             href="/"
             className="group flex shrink-0 items-center gap-2.5 text-foreground"
@@ -127,7 +126,6 @@ export function Navbar() {
             </div>
           </Link>
 
-          {/* Desktop Navigation */}
           <nav
             ref={navRef}
             aria-label="Primary Navigation"
@@ -229,7 +227,6 @@ export function Navbar() {
                     </Link>
                   </div>
 
-                  {/* Dropdown Panel */}
                   <AnimatePresence>
                     {isDropdownOpen && item.children ? (
                       <motion.div
@@ -285,7 +282,6 @@ export function Navbar() {
             })}
           </nav>
 
-          {/* Desktop CTA */}
           <div className="hidden shrink-0 items-center gap-3 lg:flex">
             <Link
               href="/contact"
@@ -299,7 +295,6 @@ export function Navbar() {
             </Link>
           </div>
 
-          {/* Mobile Hamburger Toggle */}
           <Button
             type="button"
             variant="ghost"

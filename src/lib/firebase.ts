@@ -26,9 +26,6 @@ export const firebaseAuth: Auth = getAuth(firebaseApp);
 export const firestoreDb: Firestore = getFirestore(firebaseApp);
 export const firebaseStorage: FirebaseStorage = getStorage(firebaseApp);
 
-/**
- * Lazily initializes Firebase Analytics only in supported browser environments.
- */
 export async function getFirebaseAnalytics(): Promise<Analytics | null> {
   if (typeof window === "undefined") {
     return null;

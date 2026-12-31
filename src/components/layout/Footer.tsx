@@ -28,7 +28,6 @@ export function Footer() {
     <footer className="border-t border-border/80 bg-card/35">
       <Container className="py-14 lg:py-16">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12">
-          {/* Column 1: Company Details */}
           <div className="space-y-5 lg:col-span-4">
             <Link href="/" className="inline-flex items-center gap-2.5">
               <span className="flex size-9 items-center justify-center rounded-xl border border-brand-cyan/30 bg-primary/15 text-brand-cyan">
@@ -101,7 +100,6 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Column 2: Quick Links */}
           <div className="space-y-4 lg:col-span-2">
             <h3 className="font-mono text-xs font-semibold tracking-wider text-foreground uppercase">
               Quick Links
@@ -120,7 +118,6 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Column 3: Services */}
           <div className="space-y-4 lg:col-span-3">
             <h3 className="font-mono text-xs font-semibold tracking-wider text-foreground uppercase">
               Services
@@ -139,7 +136,6 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Column 4: Newsletter */}
           <div className="space-y-4 lg:col-span-3">
             <h3 className="font-mono text-xs font-semibold tracking-wider text-foreground uppercase">
               Newsletter

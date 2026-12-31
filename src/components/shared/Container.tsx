@@ -6,9 +6,6 @@ interface ContainerProps {
   className?: string;
 }
 
-/**
- * Centered layout container enforcing consistent horizontal gutters and max width.
- */
 export function Container({ children, className }: ContainerProps) {
   return (
     <div

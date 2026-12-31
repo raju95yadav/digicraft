@@ -8,9 +8,6 @@ interface SectionHeadingProps {
   className?: string;
 }
 
-/**
- * Reusable section header with eyebrow badge, display title, and supporting copy.
- */
 export function SectionHeading({
   eyebrow,
   title,

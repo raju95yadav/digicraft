@@ -2,9 +2,6 @@
 
 import { useEffect, useState } from "react";
 
-/**
- * Tracks the vertical window scroll position and whether a threshold is passed.
- */
 export function useScrollPosition(threshold = 20) {
   const [scrollY, setScrollY] = useState(0);
   const [isScrolled, setIsScrolled] = useState(false);

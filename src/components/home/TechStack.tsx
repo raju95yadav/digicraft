@@ -27,7 +27,6 @@ export function TechStack() {
           description="Select a layer of our stack to explore the battle-tested frameworks and cloud infrastructure powering our builds."
         />
 
-        {/* Category Selector Tabs */}
         <div
           role="tablist"
           aria-label="Technology Stack Categories"
@@ -62,7 +61,6 @@ export function TechStack() {
           })}
         </div>
 
-        {/* Active Category Content */}
         <AnimatePresence mode="wait">
           <motion.div
             key={activeCategory.id}
