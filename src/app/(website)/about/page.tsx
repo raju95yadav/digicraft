@@ -1,16 +1,28 @@
-import { Container } from "@/components/shared/Container";
-import { SectionHeading } from "@/components/shared/SectionHeading";
+import type { Metadata } from "next";
+import { AboutHero } from "@/components/about/AboutHero";
+import { ClientSatisfaction } from "@/components/about/ClientSatisfaction";
+import { CompanyTimeline } from "@/components/about/CompanyTimeline";
+import { GoalsValues } from "@/components/about/GoalsValues";
+import { MissionVision } from "@/components/about/MissionVision";
+import { TeamSection } from "@/components/about/TeamSection";
+import { ContactCTA } from "@/components/home/ContactCTA";
+
+export const metadata: Metadata = {
+  title: "About Us",
+  description:
+    "Learn about DigiCraft's mission, vision, engineering values, timeline, and team.",
+};
 
 export default function AboutPage() {
   return (
-    <section className="section-padding">
-      <Container>
-        <SectionHeading
-          eyebrow="About DigiCraft"
-          title="Engineering Digital Excellence"
-          description="We partner with ambitious teams to architect, design, and ship resilient digital products."
-        />
-      </Container>
-    </section>
+    <>
+      <AboutHero />
+      <MissionVision />
+      <GoalsValues />
+      <CompanyTimeline />
+      <TeamSection />
+      <ClientSatisfaction />
+      <ContactCTA />
+    </>
   );
 }
