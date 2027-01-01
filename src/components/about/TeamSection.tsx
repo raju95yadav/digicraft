@@ -36,6 +36,7 @@ export function TeamSection({ members = TEAM_MEMBERS }: TeamSectionProps) {
                   src={member.avatarUrl}
                   alt={member.name}
                   fill
+                  sizes="96px"
                   className="object-cover"
                 />
               </div>

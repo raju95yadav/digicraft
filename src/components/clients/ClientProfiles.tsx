@@ -35,6 +35,7 @@ export function ClientProfiles() {
                         src={profile.avatarUrl}
                         alt={profile.company}
                         fill
+                        sizes="48px"
                         className="object-cover"
                       />
                     </div>

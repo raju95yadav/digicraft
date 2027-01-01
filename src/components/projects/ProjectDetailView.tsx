@@ -63,6 +63,8 @@ export function ProjectDetailView({
                 src={project.imageUrl}
                 alt={project.title}
                 fill
+                priority
+                sizes="(max-width: 1280px) 100vw, 1216px"
                 className="object-cover"
               />
             </div>

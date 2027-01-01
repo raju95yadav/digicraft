@@ -52,6 +52,7 @@ export function Projects() {
                   src={project.imageUrl}
                   alt={project.title}
                   fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 <span className="absolute top-3 left-3 rounded-full border border-border/80 bg-background/80 px-3 py-1 font-mono text-[11px] font-medium text-brand-cyan backdrop-blur-md">

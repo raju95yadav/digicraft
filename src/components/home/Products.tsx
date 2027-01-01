@@ -35,6 +35,7 @@ export function Products() {
                   src={product.imageUrl}
                   alt={`${product.name} product preview`}
                   fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                 />
                 <div className="absolute top-4 left-4 flex items-center gap-2">

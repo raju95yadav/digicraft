@@ -57,6 +57,7 @@ export function Testimonials() {
                     src={item.avatarUrl}
                     alt={item.author}
                     fill
+                    sizes="40px"
                     className="object-cover"
                   />
                 </div>

@@ -61,6 +61,7 @@ export function ClientReviews({ reviews = CLIENT_REVIEWS }: ClientReviewsProps) 
                     src={review.avatarUrl}
                     alt={review.author}
                     fill
+                    sizes="40px"
                     className="object-cover"
                   />
                 </div>

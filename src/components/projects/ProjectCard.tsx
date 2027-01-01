@@ -29,6 +29,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
           src={project.imageUrl}
           alt={project.title}
           fill
+          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
           className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
         <div className="absolute top-3 right-3 left-3 flex items-center justify-between gap-2">
