@@ -1,8 +1,7 @@
-import { createItemHandlers } from "@/lib/crud-route";
+import { createFirestoreItemHandlers } from "@/lib/firestore-crud";
 import { serviceSchema } from "@/lib/validators";
-import { ServiceModel } from "@/models/Service";
 
-export const { GET, PATCH, DELETE } = createItemHandlers(
-  ServiceModel,
+export const { GET, PATCH, DELETE } = createFirestoreItemHandlers(
+  "services",
   serviceSchema
 );

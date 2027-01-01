@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { AdminDashboardClient } from "@/components/admin/AdminDashboardClient";
 import { getAdminSession } from "@/lib/auth";
-import { isDatabaseConfigured } from "@/lib/mongodb";
+import { isFirebaseConfigured } from "@/lib/firebase";
 
 export const metadata: Metadata = {
   title: "Admin Dashboard",
@@ -18,7 +18,7 @@ async function ProtectedDashboard() {
   return (
     <AdminDashboardClient
       adminEmail={session.email}
-      dbConfigured={isDatabaseConfigured()}
+      dbConfigured={isFirebaseConfigured()}
     />
   );
 }

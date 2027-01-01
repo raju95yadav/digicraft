@@ -1,36 +1,53 @@
-import mongoose, { type Model } from "mongoose";
+import {
+  addDoc,
+  collection,
+  deleteDoc,
+  doc,
+  getDoc,
+  getDocs,
+  orderBy,
+  query,
+  serverTimestamp,
+  updateDoc,
+} from "firebase/firestore";
 import { NextResponse } from "next/server";
 import type { ZodObject, ZodRawShape } from "zod";
 import { requireAdminApi } from "@/lib/auth";
-import { connectToDatabase, isDatabaseConfigured } from "@/lib/mongodb";
+import { firestoreDb, isFirebaseConfigured } from "@/lib/firebase";
 
-function dbNotConfiguredResponse() {
+function firebaseNotConfiguredResponse() {
   return NextResponse.json(
     {
       success: false,
-      error: "MONGODB_URI is not configured in environment variables.",
+      error: "Firebase environment variables are not configured.",
     },
     { status: 503 }
   );
 }
 
-export function createCollectionHandlers<T>(
-  model: Model<T>,
+export function createFirestoreCollectionHandlers(
+  collectionName: string,
   schema: ZodObject<ZodRawShape>,
-  sort: Record<string, 1 | -1> = { createdAt: -1 }
+  orderField = "createdAt"
 ) {
   async function GET() {
-    if (!isDatabaseConfigured()) {
-      return dbNotConfiguredResponse();
+    if (!isFirebaseConfigured()) {
+      return firebaseNotConfiguredResponse();
     }
 
     try {
-      await connectToDatabase();
-      const items = await model.find().sort(sort).lean();
+      const ref = collection(firestoreDb, collectionName);
+      const q = query(ref, orderBy(orderField, "desc"));
+      const snapshot = await getDocs(q);
+      const items = snapshot.docs.map((item) => ({
+        id: item.id,
+        _id: item.id,
+        ...item.data(),
+      }));
       return NextResponse.json({ success: true, data: items });
     } catch {
       return NextResponse.json(
-        { success: false, error: "Failed to fetch records from database." },
+        { success: false, error: `Failed to fetch ${collectionName} from Firestore.` },
         { status: 500 }
       );
     }
@@ -40,8 +57,8 @@ export function createCollectionHandlers<T>(
     const authError = await requireAdminApi();
     if (authError) return authError;
 
-    if (!isDatabaseConfigured()) {
-      return dbNotConfiguredResponse();
+    if (!isFirebaseConfigured()) {
+      return firebaseNotConfiguredResponse();
     }
 
     let body: unknown;
@@ -67,24 +84,22 @@ export function createCollectionHandlers<T>(
     }
 
     try {
-      await connectToDatabase();
-      const created = await model.create(
-        parsed.data as Parameters<typeof model.create>[0]
-      );
+      const ref = collection(firestoreDb, collectionName);
+      const docRef = await addDoc(ref, {
+        ...parsed.data,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      });
       return NextResponse.json(
-        { success: true, data: created },
+        {
+          success: true,
+          data: { id: docRef.id, _id: docRef.id, ...parsed.data },
+        },
         { status: 201 }
       );
-    } catch (error) {
-      const code = (error as { code?: number }).code;
-      if (code === 11000) {
-        return NextResponse.json(
-          { success: false, error: "A record with this unique identifier already exists." },
-          { status: 409 }
-        );
-      }
+    } catch {
       return NextResponse.json(
-        { success: false, error: "Failed to create record." },
+        { success: false, error: `Failed to create ${collectionName} record.` },
         { status: 500 }
       );
     }
@@ -93,35 +108,31 @@ export function createCollectionHandlers<T>(
   return { GET, POST };
 }
 
-export function createItemHandlers<T>(
-  model: Model<T>,
+export function createFirestoreItemHandlers(
+  collectionName: string,
   schema: ZodObject<ZodRawShape>
 ) {
   type RouteContext = { params: Promise<{ id: string }> };
 
   async function GET(_request: Request, context: RouteContext) {
-    if (!isDatabaseConfigured()) {
-      return dbNotConfiguredResponse();
+    if (!isFirebaseConfigured()) {
+      return firebaseNotConfiguredResponse();
     }
 
     const { id } = await context.params;
-    if (!mongoose.Types.ObjectId.isValid(id)) {
-      return NextResponse.json(
-        { success: false, error: "Invalid record ID." },
-        { status: 400 }
-      );
-    }
-
     try {
-      await connectToDatabase();
-      const item = await model.findById(id).lean();
-      if (!item) {
+      const ref = doc(firestoreDb, collectionName, id);
+      const snapshot = await getDoc(ref);
+      if (!snapshot.exists()) {
         return NextResponse.json(
           { success: false, error: "Record not found." },
           { status: 404 }
         );
       }
-      return NextResponse.json({ success: true, data: item });
+      return NextResponse.json({
+        success: true,
+        data: { id: snapshot.id, _id: snapshot.id, ...snapshot.data() },
+      });
     } catch {
       return NextResponse.json(
         { success: false, error: "Failed to fetch record." },
@@ -134,18 +145,11 @@ export function createItemHandlers<T>(
     const authError = await requireAdminApi();
     if (authError) return authError;
 
-    if (!isDatabaseConfigured()) {
-      return dbNotConfiguredResponse();
+    if (!isFirebaseConfigured()) {
+      return firebaseNotConfiguredResponse();
     }
 
     const { id } = await context.params;
-    if (!mongoose.Types.ObjectId.isValid(id)) {
-      return NextResponse.json(
-        { success: false, error: "Invalid record ID." },
-        { status: 400 }
-      );
-    }
-
     let body: unknown;
     try {
       body = await request.json();
@@ -169,21 +173,25 @@ export function createItemHandlers<T>(
     }
 
     try {
-      await connectToDatabase();
-      const updated = await model
-        .findByIdAndUpdate(
-          id,
-          parsed.data as Record<string, unknown>,
-          { new: true, runValidators: true }
-        )
-        .lean();
-      if (!updated) {
+      const ref = doc(firestoreDb, collectionName, id);
+      const snapshot = await getDoc(ref);
+      if (!snapshot.exists()) {
         return NextResponse.json(
           { success: false, error: "Record not found." },
           { status: 404 }
         );
       }
-      return NextResponse.json({ success: true, data: updated });
+
+      await updateDoc(ref, {
+        ...parsed.data,
+        updatedAt: serverTimestamp(),
+      });
+
+      const updated = await getDoc(ref);
+      return NextResponse.json({
+        success: true,
+        data: { id: updated.id, _id: updated.id, ...updated.data() },
+      });
     } catch {
       return NextResponse.json(
         { success: false, error: "Failed to update record." },
@@ -196,27 +204,21 @@ export function createItemHandlers<T>(
     const authError = await requireAdminApi();
     if (authError) return authError;
 
-    if (!isDatabaseConfigured()) {
-      return dbNotConfiguredResponse();
+    if (!isFirebaseConfigured()) {
+      return firebaseNotConfiguredResponse();
     }
 
     const { id } = await context.params;
-    if (!mongoose.Types.ObjectId.isValid(id)) {
-      return NextResponse.json(
-        { success: false, error: "Invalid record ID." },
-        { status: 400 }
-      );
-    }
-
     try {
-      await connectToDatabase();
-      const deleted = await model.findByIdAndDelete(id).lean();
-      if (!deleted) {
+      const ref = doc(firestoreDb, collectionName, id);
+      const snapshot = await getDoc(ref);
+      if (!snapshot.exists()) {
         return NextResponse.json(
           { success: false, error: "Record not found." },
           { status: 404 }
         );
       }
+      await deleteDoc(ref);
       return NextResponse.json({ success: true, message: "Record deleted." });
     } catch {
       return NextResponse.json(

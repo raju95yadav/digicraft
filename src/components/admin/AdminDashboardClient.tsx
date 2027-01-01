@@ -234,11 +234,12 @@ export function AdminDashboardClient({
           <div className="flex items-start gap-3 rounded-2xl border border-amber-500/40 bg-amber-500/10 p-5 text-sm text-amber-200">
             <AlertCircle className="mt-0.5 size-5 shrink-0" />
             <div>
-              <p className="font-semibold">MongoDB Not Configured</p>
+              <p className="font-semibold">Firebase Not Configured</p>
               <p className="mt-1 text-xs opacity-90">
-                Set <code>MONGODB_URI</code> in <code>.env.local</code> to enable
-                live database reads and writes. Public website pages safely fall
-                back to static data until connected.
+                Set <code>NEXT_PUBLIC_FIREBASE_*</code> variables in{" "}
+                <code>.env.local</code> to enable Cloud Firestore reads and
+                writes. Public website pages safely fall back to static data
+                until connected.
               </p>
             </div>
           </div>
@@ -337,7 +338,7 @@ export function AdminDashboardClient({
             </div>
           ) : records.length === 0 ? (
             <div className="p-12 text-center text-sm text-muted-foreground">
-              No {currentTabConfig.label.toLowerCase()} records found in MongoDB.
+              No {currentTabConfig.label.toLowerCase()} records found in Firestore.
             </div>
           ) : (
             <div className="divide-y divide-border/70">

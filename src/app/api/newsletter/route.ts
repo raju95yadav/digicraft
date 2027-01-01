@@ -1,29 +1,45 @@
+import {
+  collection,
+  doc,
+  getDocs,
+  orderBy,
+  query,
+  serverTimestamp,
+  setDoc,
+} from "firebase/firestore";
 import { NextResponse } from "next/server";
 import { requireAdminApi } from "@/lib/auth";
-import { connectToDatabase, isDatabaseConfigured } from "@/lib/mongodb";
+import { firestoreDb, isFirebaseConfigured } from "@/lib/firebase";
 import { newsletterSchema } from "@/lib/validators";
-import { NewsletterSubscriberModel } from "@/models/NewsletterSubscriber";
+
+const COLLECTION = "newsletter_subscribers";
 
 export async function GET() {
   const authError = await requireAdminApi();
   if (authError) return authError;
 
-  if (!isDatabaseConfigured()) {
+  if (!isFirebaseConfigured()) {
     return NextResponse.json(
-      { success: false, error: "MONGODB_URI is not configured." },
+      { success: false, error: "Firebase is not configured." },
       { status: 503 }
     );
   }
 
   try {
-    await connectToDatabase();
-    const subscribers = await NewsletterSubscriberModel.find()
-      .sort({ createdAt: -1 })
-      .lean();
+    const q = query(
+      collection(firestoreDb, COLLECTION),
+      orderBy("updatedAt", "desc")
+    );
+    const snapshot = await getDocs(q);
+    const subscribers = snapshot.docs.map((item) => ({
+      id: item.id,
+      _id: item.id,
+      ...item.data(),
+    }));
     return NextResponse.json({ success: true, data: subscribers });
   } catch {
     return NextResponse.json(
-      { success: false, error: "Failed to fetch subscribers." },
+      { success: false, error: "Failed to fetch subscribers from Firestore." },
       { status: 500 }
     );
   }
@@ -51,36 +67,42 @@ export async function POST(request: Request) {
     );
   }
 
-  if (!isDatabaseConfigured()) {
+  if (!isFirebaseConfigured()) {
     return NextResponse.json(
       {
         success: false,
-        error:
-          "Database is not configured yet. Set MONGODB_URI in .env.local to store subscriptions.",
+        error: "Firebase is not configured in .env.local.",
       },
       { status: 503 }
     );
   }
 
+  const emailLower = parsed.data.email.toLowerCase();
+
   try {
-    await connectToDatabase();
-    const subscriber = await NewsletterSubscriberModel.findOneAndUpdate(
-      { email: parsed.data.email.toLowerCase() },
-      { email: parsed.data.email.toLowerCase(), status: "subscribed" },
-      { upsert: true, new: true }
-    ).lean();
+    const ref = doc(firestoreDb, COLLECTION, emailLower);
+    await setDoc(
+      ref,
+      {
+        email: emailLower,
+        status: "subscribed",
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      },
+      { merge: true }
+    );
 
     return NextResponse.json(
       {
         success: true,
         message: "Subscribed! You'll receive engineering updates soon.",
-        data: { id: subscriber._id },
+        data: { id: emailLower },
       },
       { status: 201 }
     );
   } catch {
     return NextResponse.json(
-      { success: false, error: "Failed to save subscription." },
+      { success: false, error: "Failed to save subscription to Firestore." },
       { status: 500 }
     );
   }

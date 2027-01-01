@@ -1,9 +1,16 @@
-import mongoose from "mongoose";
+import {
+  deleteDoc,
+  doc,
+  getDoc,
+  serverTimestamp,
+  updateDoc,
+} from "firebase/firestore";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { requireAdminApi } from "@/lib/auth";
-import { connectToDatabase, isDatabaseConfigured } from "@/lib/mongodb";
-import { ContactMessageModel } from "@/models/ContactMessage";
+import { firestoreDb, isFirebaseConfigured } from "@/lib/firebase";
+
+const COLLECTION = "contact_messages";
 
 const statusSchema = z.object({
   status: z.enum(["new", "reviewed", "replied"]),
@@ -15,21 +22,14 @@ export async function PATCH(request: Request, context: RouteContext) {
   const authError = await requireAdminApi();
   if (authError) return authError;
 
-  if (!isDatabaseConfigured()) {
+  if (!isFirebaseConfigured()) {
     return NextResponse.json(
-      { success: false, error: "MONGODB_URI is not configured." },
+      { success: false, error: "Firebase is not configured." },
       { status: 503 }
     );
   }
 
   const { id } = await context.params;
-  if (!mongoose.Types.ObjectId.isValid(id)) {
-    return NextResponse.json(
-      { success: false, error: "Invalid message ID." },
-      { status: 400 }
-    );
-  }
-
   let body: unknown;
   try {
     body = await request.json();
@@ -49,21 +49,24 @@ export async function PATCH(request: Request, context: RouteContext) {
   }
 
   try {
-    await connectToDatabase();
-    const updated = await ContactMessageModel.findByIdAndUpdate(
-      id,
-      { status: parsed.data.status },
-      { new: true }
-    ).lean();
-
-    if (!updated) {
+    const ref = doc(firestoreDb, COLLECTION, id);
+    const snapshot = await getDoc(ref);
+    if (!snapshot.exists()) {
       return NextResponse.json(
         { success: false, error: "Message not found." },
         { status: 404 }
       );
     }
 
-    return NextResponse.json({ success: true, data: updated });
+    await updateDoc(ref, {
+      status: parsed.data.status,
+      updatedAt: serverTimestamp(),
+    });
+    const updated = await getDoc(ref);
+    return NextResponse.json({
+      success: true,
+      data: { id: updated.id, _id: updated.id, ...updated.data() },
+    });
   } catch {
     return NextResponse.json(
       { success: false, error: "Failed to update message status." },
@@ -76,30 +79,24 @@ export async function DELETE(_request: Request, context: RouteContext) {
   const authError = await requireAdminApi();
   if (authError) return authError;
 
-  if (!isDatabaseConfigured()) {
+  if (!isFirebaseConfigured()) {
     return NextResponse.json(
-      { success: false, error: "MONGODB_URI is not configured." },
+      { success: false, error: "Firebase is not configured." },
       { status: 503 }
     );
   }
 
   const { id } = await context.params;
-  if (!mongoose.Types.ObjectId.isValid(id)) {
-    return NextResponse.json(
-      { success: false, error: "Invalid message ID." },
-      { status: 400 }
-    );
-  }
-
   try {
-    await connectToDatabase();
-    const deleted = await ContactMessageModel.findByIdAndDelete(id).lean();
-    if (!deleted) {
+    const ref = doc(firestoreDb, COLLECTION, id);
+    const snapshot = await getDoc(ref);
+    if (!snapshot.exists()) {
       return NextResponse.json(
         { success: false, error: "Message not found." },
         { status: 404 }
       );
     }
+    await deleteDoc(ref);
     return NextResponse.json({ success: true, message: "Message deleted." });
   } catch {
     return NextResponse.json(

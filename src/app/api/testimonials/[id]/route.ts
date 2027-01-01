@@ -1,8 +1,7 @@
-import { createItemHandlers } from "@/lib/crud-route";
+import { createFirestoreItemHandlers } from "@/lib/firestore-crud";
 import { testimonialSchema } from "@/lib/validators";
-import { TestimonialModel } from "@/models/Testimonial";
 
-export const { GET, PATCH, DELETE } = createItemHandlers(
-  TestimonialModel,
+export const { GET, PATCH, DELETE } = createFirestoreItemHandlers(
+  "testimonials",
   testimonialSchema
 );

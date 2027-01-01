@@ -1,9 +1,12 @@
-import { connectToDatabase, isDatabaseConfigured } from "@/lib/mongodb";
-import { ProductModel } from "@/models/Product";
-import { ProjectModel } from "@/models/Project";
-import { ServiceModel } from "@/models/Service";
-import { TeamMemberModel } from "@/models/TeamMember";
-import { TestimonialModel } from "@/models/Testimonial";
+import {
+  collection,
+  getDocs,
+  limit,
+  orderBy,
+  query,
+  where,
+} from "firebase/firestore";
+import { firestoreDb, isFirebaseConfigured } from "@/lib/firebase";
 import { TEAM_MEMBERS, type TeamMember } from "@/utils/about-data";
 import { CLIENT_REVIEWS, type ClientReviewItem } from "@/utils/clients-data";
 import { PRODUCTS_LIST, type ProductRecord } from "@/utils/products-data";
@@ -20,54 +23,70 @@ import {
 } from "@/utils/services-data";
 
 export async function getProductsData(): Promise<ProductRecord[]> {
-  if (!isDatabaseConfigured()) return PRODUCTS_LIST;
+  "use cache";
+  if (!isFirebaseConfigured()) return PRODUCTS_LIST;
 
   try {
-    await connectToDatabase();
-    const docs = await ProductModel.find().sort({ createdAt: -1 }).lean();
-    if (!docs.length) return PRODUCTS_LIST;
-    return docs.map((doc) => ({
-      _id: String(doc._id),
-      slug: doc.slug,
-      anchorId: doc.anchorId,
-      name: doc.name,
-      category: doc.category,
-      tagline: doc.tagline,
-      description: doc.description,
-      status: doc.status,
-      imageUrl: doc.imageUrl,
-      externalUrl: doc.externalUrl,
-      techStack: doc.techStack,
-      features: doc.features,
-    }));
+    const q = query(
+      collection(firestoreDb, "products"),
+      orderBy("createdAt", "desc")
+    );
+    const snapshot = await getDocs(q);
+    if (snapshot.empty) return PRODUCTS_LIST;
+
+    return snapshot.docs.map((item) => {
+      const doc = item.data();
+      return {
+        _id: item.id,
+        slug: String(doc.slug || item.id),
+        anchorId: doc.anchorId ? String(doc.anchorId) : undefined,
+        name: String(doc.name || ""),
+        category: doc.category as ProductRecord["category"],
+        tagline: String(doc.tagline || ""),
+        description: String(doc.description || ""),
+        status: (doc.status || "Live") as ProductRecord["status"],
+        imageUrl: String(doc.imageUrl || "/products/pixel.svg"),
+        externalUrl: String(doc.externalUrl || "https://www.digicraft.one"),
+        techStack: Array.isArray(doc.techStack) ? doc.techStack.map(String) : [],
+        features: Array.isArray(doc.features) ? doc.features.map(String) : [],
+      };
+    });
   } catch {
     return PRODUCTS_LIST;
   }
 }
 
 export async function getProjectsData(): Promise<ProjectRecord[]> {
-  if (!isDatabaseConfigured()) return PROJECTS_LIST;
+  "use cache";
+  if (!isFirebaseConfigured()) return PROJECTS_LIST;
 
   try {
-    await connectToDatabase();
-    const docs = await ProjectModel.find().sort({ createdAt: -1 }).lean();
-    if (!docs.length) return PROJECTS_LIST;
-    return docs.map((doc) => ({
-      _id: String(doc._id),
-      slug: doc.slug,
-      title: doc.title,
-      category: doc.category,
-      client: doc.client,
-      year: doc.year,
-      summary: doc.summary,
-      challenge: doc.challenge,
-      solution: doc.solution,
-      impact: doc.impact,
-      imageUrl: doc.imageUrl,
-      techStack: doc.techStack,
-      liveUrl: doc.liveUrl,
-      featured: doc.featured,
-    }));
+    const q = query(
+      collection(firestoreDb, "projects"),
+      orderBy("createdAt", "desc")
+    );
+    const snapshot = await getDocs(q);
+    if (snapshot.empty) return PROJECTS_LIST;
+
+    return snapshot.docs.map((item) => {
+      const doc = item.data();
+      return {
+        _id: item.id,
+        slug: String(doc.slug || item.id),
+        title: String(doc.title || ""),
+        category: doc.category as ProjectRecord["category"],
+        client: String(doc.client || ""),
+        year: String(doc.year || ""),
+        summary: String(doc.summary || ""),
+        challenge: String(doc.challenge || ""),
+        solution: String(doc.solution || ""),
+        impact: Array.isArray(doc.impact) ? doc.impact.map(String) : [],
+        imageUrl: String(doc.imageUrl || "/projects/project-fintech.svg"),
+        techStack: Array.isArray(doc.techStack) ? doc.techStack.map(String) : [],
+        liveUrl: String(doc.liveUrl || "https://www.digicraft.one"),
+        featured: Boolean(doc.featured),
+      };
+    });
   } catch {
     return PROJECTS_LIST;
   }
@@ -76,27 +95,35 @@ export async function getProjectsData(): Promise<ProjectRecord[]> {
 export async function getProjectDetailBySlug(
   slug: string
 ): Promise<ProjectRecord | undefined> {
-  if (!isDatabaseConfigured()) return getProjectBySlug(slug);
+  "use cache";
+  if (!isFirebaseConfigured()) return getProjectBySlug(slug);
 
   try {
-    await connectToDatabase();
-    const doc = await ProjectModel.findOne({ slug }).lean();
-    if (!doc) return getProjectBySlug(slug);
+    const q = query(
+      collection(firestoreDb, "projects"),
+      where("slug", "==", slug),
+      limit(1)
+    );
+    const snapshot = await getDocs(q);
+    if (snapshot.empty) return getProjectBySlug(slug);
+
+    const item = snapshot.docs[0];
+    const doc = item.data();
     return {
-      _id: String(doc._id),
-      slug: doc.slug,
-      title: doc.title,
-      category: doc.category,
-      client: doc.client,
-      year: doc.year,
-      summary: doc.summary,
-      challenge: doc.challenge,
-      solution: doc.solution,
-      impact: doc.impact,
-      imageUrl: doc.imageUrl,
-      techStack: doc.techStack,
-      liveUrl: doc.liveUrl,
-      featured: doc.featured,
+      _id: item.id,
+      slug: String(doc.slug || item.id),
+      title: String(doc.title || ""),
+      category: doc.category as ProjectRecord["category"],
+      client: String(doc.client || ""),
+      year: String(doc.year || ""),
+      summary: String(doc.summary || ""),
+      challenge: String(doc.challenge || ""),
+      solution: String(doc.solution || ""),
+      impact: Array.isArray(doc.impact) ? doc.impact.map(String) : [],
+      imageUrl: String(doc.imageUrl || "/projects/project-fintech.svg"),
+      techStack: Array.isArray(doc.techStack) ? doc.techStack.map(String) : [],
+      liveUrl: String(doc.liveUrl || "https://www.digicraft.one"),
+      featured: Boolean(doc.featured),
     };
   } catch {
     return getProjectBySlug(slug);
@@ -104,26 +131,38 @@ export async function getProjectDetailBySlug(
 }
 
 export async function getServicesData(): Promise<ServiceDetail[]> {
-  if (!isDatabaseConfigured()) return SERVICES_LIST;
+  "use cache";
+  if (!isFirebaseConfigured()) return SERVICES_LIST;
 
   try {
-    await connectToDatabase();
-    const docs = await ServiceModel.find().sort({ createdAt: 1 }).lean();
-    if (!docs.length) return SERVICES_LIST;
-    return docs.map((doc) => ({
-      slug: doc.slug,
-      anchorId: doc.anchorId,
-      title: doc.title,
-      category: doc.category,
-      shortDescription: doc.shortDescription,
-      fullDescription: doc.fullDescription,
-      startingPrice: doc.startingPrice,
-      timeline: doc.timeline,
-      icon: doc.icon as ServiceIconName,
-      technologies: doc.technologies,
-      deliverables: doc.deliverables,
-      useCases: doc.useCases,
-    }));
+    const q = query(
+      collection(firestoreDb, "services"),
+      orderBy("createdAt", "asc")
+    );
+    const snapshot = await getDocs(q);
+    if (snapshot.empty) return SERVICES_LIST;
+
+    return snapshot.docs.map((item) => {
+      const doc = item.data();
+      return {
+        slug: String(doc.slug || item.id),
+        anchorId: doc.anchorId ? String(doc.anchorId) : undefined,
+        title: String(doc.title || ""),
+        category: doc.category as ServiceDetail["category"],
+        shortDescription: String(doc.shortDescription || ""),
+        fullDescription: String(doc.fullDescription || ""),
+        startingPrice: String(doc.startingPrice || ""),
+        timeline: String(doc.timeline || ""),
+        icon: String(doc.icon || "code") as ServiceIconName,
+        technologies: Array.isArray(doc.technologies)
+          ? doc.technologies.map(String)
+          : [],
+        deliverables: Array.isArray(doc.deliverables)
+          ? doc.deliverables.map(String)
+          : [],
+        useCases: Array.isArray(doc.useCases) ? doc.useCases.map(String) : [],
+      };
+    });
   } catch {
     return SERVICES_LIST;
   }
@@ -132,25 +171,37 @@ export async function getServicesData(): Promise<ServiceDetail[]> {
 export async function getServiceDetailBySlug(
   slug: string
 ): Promise<ServiceDetail | undefined> {
-  if (!isDatabaseConfigured()) return getServiceBySlug(slug);
+  "use cache";
+  if (!isFirebaseConfigured()) return getServiceBySlug(slug);
 
   try {
-    await connectToDatabase();
-    const doc = await ServiceModel.findOne({ slug }).lean();
-    if (!doc) return getServiceBySlug(slug);
+    const q = query(
+      collection(firestoreDb, "services"),
+      where("slug", "==", slug),
+      limit(1)
+    );
+    const snapshot = await getDocs(q);
+    if (snapshot.empty) return getServiceBySlug(slug);
+
+    const item = snapshot.docs[0];
+    const doc = item.data();
     return {
-      slug: doc.slug,
-      anchorId: doc.anchorId,
-      title: doc.title,
-      category: doc.category,
-      shortDescription: doc.shortDescription,
-      fullDescription: doc.fullDescription,
-      startingPrice: doc.startingPrice,
-      timeline: doc.timeline,
-      icon: doc.icon as ServiceIconName,
-      technologies: doc.technologies,
-      deliverables: doc.deliverables,
-      useCases: doc.useCases,
+      slug: String(doc.slug || item.id),
+      anchorId: doc.anchorId ? String(doc.anchorId) : undefined,
+      title: String(doc.title || ""),
+      category: doc.category as ServiceDetail["category"],
+      shortDescription: String(doc.shortDescription || ""),
+      fullDescription: String(doc.fullDescription || ""),
+      startingPrice: String(doc.startingPrice || ""),
+      timeline: String(doc.timeline || ""),
+      icon: String(doc.icon || "code") as ServiceIconName,
+      technologies: Array.isArray(doc.technologies)
+        ? doc.technologies.map(String)
+        : [],
+      deliverables: Array.isArray(doc.deliverables)
+        ? doc.deliverables.map(String)
+        : [],
+      useCases: Array.isArray(doc.useCases) ? doc.useCases.map(String) : [],
     };
   } catch {
     return getServiceBySlug(slug);
@@ -158,44 +209,55 @@ export async function getServiceDetailBySlug(
 }
 
 export async function getTestimonialsData(): Promise<ClientReviewItem[]> {
-  if (!isDatabaseConfigured()) return CLIENT_REVIEWS;
+  "use cache";
+  if (!isFirebaseConfigured()) return CLIENT_REVIEWS;
 
   try {
-    await connectToDatabase();
-    const docs = await TestimonialModel.find().sort({ createdAt: -1 }).lean();
-    if (!docs.length) return CLIENT_REVIEWS;
-    return docs.map((doc) => ({
-      id: String(doc._id),
-      author: doc.author,
-      role: doc.role,
-      company: doc.company,
-      projectType: doc.projectType,
-      rating: doc.rating,
-      quote: doc.quote,
-      avatarUrl: doc.avatarUrl,
-    }));
+    const q = query(
+      collection(firestoreDb, "testimonials"),
+      orderBy("createdAt", "desc")
+    );
+    const snapshot = await getDocs(q);
+    if (snapshot.empty) return CLIENT_REVIEWS;
+
+    return snapshot.docs.map((item) => {
+      const doc = item.data();
+      return {
+        id: item.id,
+        author: String(doc.author || ""),
+        role: String(doc.role || ""),
+        company: String(doc.company || ""),
+        projectType: String(doc.projectType || "Web Platform"),
+        rating: Number(doc.rating || 5),
+        quote: String(doc.quote || ""),
+        avatarUrl: String(doc.avatarUrl || "/team/avatar-1.svg"),
+      };
+    });
   } catch {
     return CLIENT_REVIEWS;
   }
 }
 
 export async function getTeamMembersData(): Promise<TeamMember[]> {
-  if (!isDatabaseConfigured()) return TEAM_MEMBERS;
+  "use cache";
+  if (!isFirebaseConfigured()) return TEAM_MEMBERS;
 
   try {
-    await connectToDatabase();
-    const docs = await TeamMemberModel.find()
-      .sort({ order: 1, createdAt: 1 })
-      .lean();
-    if (!docs.length) return TEAM_MEMBERS;
-    return docs.map((doc) => ({
-      id: String(doc._id),
-      name: doc.name,
-      role: doc.role,
-      bio: doc.bio,
-      avatarUrl: doc.avatarUrl,
-      specialty: doc.specialty,
-    }));
+    const q = query(collection(firestoreDb, "team"), orderBy("order", "asc"));
+    const snapshot = await getDocs(q);
+    if (snapshot.empty) return TEAM_MEMBERS;
+
+    return snapshot.docs.map((item) => {
+      const doc = item.data();
+      return {
+        id: item.id,
+        name: String(doc.name || ""),
+        role: String(doc.role || ""),
+        bio: String(doc.bio || ""),
+        avatarUrl: String(doc.avatarUrl || "/team/avatar-1.svg"),
+        specialty: String(doc.specialty || ""),
+      };
+    });
   } catch {
     return TEAM_MEMBERS;
   }
