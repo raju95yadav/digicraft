@@ -8,9 +8,10 @@ import {
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { requireAdminApi } from "@/lib/auth";
+import { COLLECTIONS } from "@/lib/collections";
 import { firestoreDb, isFirebaseConfigured } from "@/lib/firebase";
 
-const COLLECTION = "contact_messages";
+const COLLECTION = COLLECTIONS.CONTACT_MESSAGES;
 
 const statusSchema = z.object({
   status: z.enum(["new", "reviewed", "replied"]),

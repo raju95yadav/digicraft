@@ -1,7 +1,8 @@
+import { COLLECTIONS } from "@/lib/collections";
 import { createFirestoreItemHandlers } from "@/lib/firestore-crud";
 import { projectSchema } from "@/lib/validators";
 
 export const { GET, PATCH, DELETE } = createFirestoreItemHandlers(
-  "projects",
+  COLLECTIONS.PROJECTS,
   projectSchema
 );

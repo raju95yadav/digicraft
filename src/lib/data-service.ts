@@ -6,6 +6,7 @@ import {
   query,
   where,
 } from "firebase/firestore";
+import { COLLECTIONS } from "@/lib/collections";
 import { firestoreDb, isFirebaseConfigured } from "@/lib/firebase";
 import { TEAM_MEMBERS, type TeamMember } from "@/utils/about-data";
 import { CLIENT_REVIEWS, type ClientReviewItem } from "@/utils/clients-data";
@@ -21,6 +22,22 @@ import {
   type ServiceDetail,
   type ServiceIconName,
 } from "@/utils/services-data";
+import {
+  TECH_STACK_ITEMS,
+  type TechStackItem,
+} from "@/utils/tech-stack-data";
+
+export interface BlogPostRecord {
+  id: string;
+  slug: string;
+  title: string;
+  category: string;
+  author: string;
+  excerpt: string;
+  content: string;
+  coverImage: string;
+  published: boolean;
+}
 
 export async function getProductsData(): Promise<ProductRecord[]> {
   "use cache";
@@ -28,7 +45,7 @@ export async function getProductsData(): Promise<ProductRecord[]> {
 
   try {
     const q = query(
-      collection(firestoreDb, "products"),
+      collection(firestoreDb, COLLECTIONS.PRODUCTS),
       orderBy("createdAt", "desc")
     );
     const snapshot = await getDocs(q);
@@ -62,7 +79,7 @@ export async function getProjectsData(): Promise<ProjectRecord[]> {
 
   try {
     const q = query(
-      collection(firestoreDb, "projects"),
+      collection(firestoreDb, COLLECTIONS.PROJECTS),
       orderBy("createdAt", "desc")
     );
     const snapshot = await getDocs(q);
@@ -100,7 +117,7 @@ export async function getProjectDetailBySlug(
 
   try {
     const q = query(
-      collection(firestoreDb, "projects"),
+      collection(firestoreDb, COLLECTIONS.PROJECTS),
       where("slug", "==", slug),
       limit(1)
     );
@@ -136,7 +153,7 @@ export async function getServicesData(): Promise<ServiceDetail[]> {
 
   try {
     const q = query(
-      collection(firestoreDb, "services"),
+      collection(firestoreDb, COLLECTIONS.SERVICES),
       orderBy("createdAt", "asc")
     );
     const snapshot = await getDocs(q);
@@ -176,7 +193,7 @@ export async function getServiceDetailBySlug(
 
   try {
     const q = query(
-      collection(firestoreDb, "services"),
+      collection(firestoreDb, COLLECTIONS.SERVICES),
       where("slug", "==", slug),
       limit(1)
     );
@@ -208,13 +225,42 @@ export async function getServiceDetailBySlug(
   }
 }
 
+export async function getTechnologiesData(): Promise<TechStackItem[]> {
+  "use cache";
+  if (!isFirebaseConfigured()) return TECH_STACK_ITEMS;
+
+  try {
+    const q = query(
+      collection(firestoreDb, COLLECTIONS.TECHNOLOGIES),
+      orderBy("createdAt", "desc")
+    );
+    const snapshot = await getDocs(q);
+    if (snapshot.empty) return TECH_STACK_ITEMS;
+
+    return snapshot.docs.map((item) => {
+      const doc = item.data();
+      return {
+        id: item.id,
+        name: String(doc.name || ""),
+        category: doc.category as TechStackItem["category"],
+        shortCode: String(doc.shortCode || "TC"),
+        description: String(doc.description || ""),
+        proficiency: Number(doc.proficiency || 90),
+        level: (doc.level || "Production") as TechStackItem["level"],
+      };
+    });
+  } catch {
+    return TECH_STACK_ITEMS;
+  }
+}
+
 export async function getTestimonialsData(): Promise<ClientReviewItem[]> {
   "use cache";
   if (!isFirebaseConfigured()) return CLIENT_REVIEWS;
 
   try {
     const q = query(
-      collection(firestoreDb, "testimonials"),
+      collection(firestoreDb, COLLECTIONS.TESTIMONIALS),
       orderBy("createdAt", "desc")
     );
     const snapshot = await getDocs(q);
@@ -243,7 +289,10 @@ export async function getTeamMembersData(): Promise<TeamMember[]> {
   if (!isFirebaseConfigured()) return TEAM_MEMBERS;
 
   try {
-    const q = query(collection(firestoreDb, "team"), orderBy("order", "asc"));
+    const q = query(
+      collection(firestoreDb, COLLECTIONS.TEAM_MEMBERS),
+      orderBy("order", "asc")
+    );
     const snapshot = await getDocs(q);
     if (snapshot.empty) return TEAM_MEMBERS;
 
@@ -260,5 +309,36 @@ export async function getTeamMembersData(): Promise<TeamMember[]> {
     });
   } catch {
     return TEAM_MEMBERS;
+  }
+}
+
+export async function getBlogPostsData(): Promise<BlogPostRecord[]> {
+  "use cache";
+  if (!isFirebaseConfigured()) return [];
+
+  try {
+    const q = query(
+      collection(firestoreDb, COLLECTIONS.BLOG_POSTS),
+      orderBy("createdAt", "desc")
+    );
+    const snapshot = await getDocs(q);
+    if (snapshot.empty) return [];
+
+    return snapshot.docs.map((item) => {
+      const doc = item.data();
+      return {
+        id: item.id,
+        slug: String(doc.slug || item.id),
+        title: String(doc.title || ""),
+        category: String(doc.category || "Engineering"),
+        author: String(doc.author || "DigiCraft Team"),
+        excerpt: String(doc.excerpt || ""),
+        content: String(doc.content || ""),
+        coverImage: String(doc.coverImage || "/projects/project-ai.svg"),
+        published: Boolean(doc.published ?? true),
+      };
+    });
+  } catch {
+    return [];
   }
 }

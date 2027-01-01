@@ -46,6 +46,31 @@ export const productSchema = z.object({
   features: z.array(z.string().trim().min(1)).default([]),
 });
 
+export const technologySchema = z.object({
+  name: z.string().trim().min(1),
+  category: z.enum([
+    "Frontend",
+    "Mobile",
+    "Backend",
+    "Databases",
+    "Cloud",
+    "AI",
+    "Data Science",
+    "Design",
+    "Testing",
+    "Security",
+    "Messaging",
+    "CMS",
+    "Blockchain",
+    "Monitoring",
+    "Collaboration",
+  ]),
+  shortCode: z.string().trim().min(1).max(4),
+  description: z.string().trim().min(6),
+  proficiency: z.number().int().min(1).max(100).default(90),
+  level: z.enum(["Core", "Production", "Specialized"]).default("Production"),
+});
+
 export const testimonialSchema = z.object({
   author: z.string().trim().min(2),
   role: z.string().trim().min(2),
@@ -63,6 +88,24 @@ export const teamMemberSchema = z.object({
   avatarUrl: z.string().trim().default("/team/avatar-1.svg"),
   specialty: z.string().trim().min(2),
   order: z.number().int().default(0),
+});
+
+export const blogPostSchema = z.object({
+  slug: z.string().trim().min(2),
+  title: z.string().trim().min(3),
+  category: z.string().trim().min(2).default("Engineering"),
+  author: z.string().trim().min(2).default("DigiCraft Team"),
+  excerpt: z.string().trim().min(10),
+  content: z.string().trim().min(20),
+  coverImage: z.string().trim().default("/projects/project-ai.svg"),
+  published: z.boolean().default(true),
+});
+
+export const userCreateSchema = z.object({
+  name: z.string().trim().min(2),
+  email: z.string().trim().email(),
+  password: z.string().min(8, "Password must be at least 8 characters."),
+  role: z.enum(["admin"]).default("admin"),
 });
 
 export const contactSchema = z.object({

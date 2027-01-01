@@ -3,10 +3,13 @@ export type AdminSectionId =
   | "services"
   | "projects"
   | "products"
+  | "technologies"
   | "testimonials"
   | "team"
   | "messages"
-  | "subscribers";
+  | "subscribers"
+  | "blog"
+  | "users";
 
 export type AdminModuleId = Exclude<AdminSectionId, "overview">;
 
@@ -114,6 +117,64 @@ export const ADMIN_MODULES: Record<AdminModuleId, AdminModuleConfig> = {
       { name: "features", label: "Features (comma-separated)", type: "array" },
     ],
   },
+  technologies: {
+    id: "technologies",
+    label: "Technologies",
+    singularLabel: "Technology",
+    endpoint: "/api/technologies",
+    canCreate: true,
+    canEdit: true,
+    canDelete: true,
+    filterKey: "category",
+    filterOptions: [
+      "All",
+      "Frontend",
+      "Mobile",
+      "Backend",
+      "Databases",
+      "Cloud",
+      "AI",
+      "Data Science",
+      "Design",
+      "Testing",
+      "Security",
+      "Messaging",
+      "CMS",
+      "Blockchain",
+      "Monitoring",
+      "Collaboration",
+    ],
+    fields: [
+      { name: "name", label: "Technology Name", type: "text", required: true, minLength: 1, placeholder: "Next.js" },
+      {
+        name: "category",
+        label: "Category",
+        type: "select",
+        required: true,
+        options: [
+          "Frontend",
+          "Mobile",
+          "Backend",
+          "Databases",
+          "Cloud",
+          "AI",
+          "Data Science",
+          "Design",
+          "Testing",
+          "Security",
+          "Messaging",
+          "CMS",
+          "Blockchain",
+          "Monitoring",
+          "Collaboration",
+        ],
+      },
+      { name: "shortCode", label: "Short Code (1-4 chars)", type: "text", required: true, minLength: 1, placeholder: "NX" },
+      { name: "level", label: "Level", type: "select", required: true, options: ["Core", "Production", "Specialized"] },
+      { name: "proficiency", label: "Proficiency (1-100)", type: "number", required: true },
+      { name: "description", label: "Description", type: "textarea", required: true, minLength: 6 },
+    ],
+  },
   testimonials: {
     id: "testimonials",
     label: "Testimonials",
@@ -165,7 +226,7 @@ export const ADMIN_MODULES: Record<AdminModuleId, AdminModuleConfig> = {
   },
   subscribers: {
     id: "subscribers",
-    label: "Subscribers",
+    label: "Newsletter",
     singularLabel: "Subscriber",
     endpoint: "/api/newsletter",
     canCreate: false,
@@ -175,16 +236,53 @@ export const ADMIN_MODULES: Record<AdminModuleId, AdminModuleConfig> = {
     filterOptions: ["All", "subscribed", "unsubscribed"],
     fields: [],
   },
+  blog: {
+    id: "blog",
+    label: "Blog Posts",
+    singularLabel: "Blog Post",
+    endpoint: "/api/blog",
+    canCreate: true,
+    canEdit: true,
+    canDelete: true,
+    fields: [
+      { name: "title", label: "Title", type: "text", required: true, minLength: 3 },
+      { name: "slug", label: "Slug", type: "text", required: true, minLength: 2 },
+      { name: "category", label: "Category", type: "text", required: true, minLength: 2, placeholder: "Engineering" },
+      { name: "author", label: "Author", type: "text", required: true, minLength: 2, placeholder: "DigiCraft Team" },
+      { name: "coverImage", label: "Cover Image URL", type: "image", required: true, placeholder: "/projects/project-ai.svg" },
+      { name: "excerpt", label: "Excerpt", type: "textarea", required: true, minLength: 10 },
+      { name: "content", label: "Content", type: "textarea", required: true, minLength: 20 },
+      { name: "published", label: "Published", type: "boolean" },
+    ],
+  },
+  users: {
+    id: "users",
+    label: "Admin Users",
+    singularLabel: "Admin User",
+    endpoint: "/api/users",
+    canCreate: true,
+    canEdit: false,
+    canDelete: true,
+    fields: [
+      { name: "name", label: "Full Name", type: "text", required: true, minLength: 2 },
+      { name: "email", label: "Email Address", type: "text", required: true, minLength: 4 },
+      { name: "password", label: "Password (min 8 chars)", type: "text", required: true, minLength: 8 },
+      { name: "role", label: "Role", type: "select", required: true, options: ["admin"] },
+    ],
+  },
 };
 
 export const ADMIN_NAV_MODULES: AdminModuleId[] = [
   "services",
   "projects",
   "products",
+  "technologies",
   "testimonials",
   "team",
   "messages",
   "subscribers",
+  "blog",
+  "users",
 ];
 
 export function getRecordId(record: AdminRecord): string {

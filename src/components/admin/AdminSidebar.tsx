@@ -5,13 +5,16 @@ import {
   Briefcase,
   Cpu,
   ExternalLink,
+  FileText,
   FolderKanban,
+  Layers,
   LayoutDashboard,
   LogOut,
   Mail,
   MessageSquare,
   Package,
   Quote,
+  ShieldCheck,
   Users,
   X,
 } from "lucide-react";
@@ -24,10 +27,13 @@ const MODULE_ICONS: Record<AdminSectionId, typeof LayoutDashboard> = {
   services: Briefcase,
   projects: FolderKanban,
   products: Package,
+  technologies: Layers,
   testimonials: Quote,
   team: Users,
   messages: MessageSquare,
   subscribers: Mail,
+  blog: FileText,
+  users: ShieldCheck,
 };
 
 interface AdminSidebarProps {

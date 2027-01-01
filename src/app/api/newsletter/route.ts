@@ -9,11 +9,12 @@ import {
 } from "firebase/firestore";
 import { NextResponse } from "next/server";
 import { requireAdminApi } from "@/lib/auth";
+import { COLLECTIONS } from "@/lib/collections";
 import { escapeHtml, isResendConfigured, sendResendEmail } from "@/lib/email";
 import { firestoreDb, isFirebaseConfigured } from "@/lib/firebase";
 import { newsletterSchema } from "@/lib/validators";
 
-const COLLECTION = "newsletter_subscribers";
+const COLLECTION = COLLECTIONS.NEWSLETTER;
 
 export async function GET() {
   const authError = await requireAdminApi();

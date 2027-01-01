@@ -29,10 +29,13 @@ const EMPTY_DATA: Record<AdminModuleId, AdminRecord[]> = {
   services: [],
   projects: [],
   products: [],
+  technologies: [],
   testimonials: [],
   team: [],
   messages: [],
   subscribers: [],
+  blog: [],
+  users: [],
 };
 
 export function AdminDashboardClient({
@@ -203,10 +206,13 @@ export function AdminDashboardClient({
     services: collections.services.length,
     projects: collections.projects.length,
     products: collections.products.length,
+    technologies: collections.technologies.length,
     testimonials: collections.testimonials.length,
     team: collections.team.length,
     messages: collections.messages.length,
     subscribers: collections.subscribers.length,
+    blog: collections.blog.length,
+    users: collections.users.length,
   };
 
   return (

@@ -1,6 +1,7 @@
 import { ContactCTA } from "@/components/home/ContactCTA";
 import { TechStackExplorer } from "@/components/tech-stack/TechStackExplorer";
 import { TechStackHero } from "@/components/tech-stack/TechStackHero";
+import { getTechnologiesData } from "@/lib/data-service";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
@@ -10,11 +11,13 @@ export const metadata = createPageMetadata({
   path: "/tech-stack",
 });
 
-export default function TechStackPage() {
+export default async function TechStackPage() {
+  const technologies = await getTechnologiesData();
+
   return (
     <>
       <TechStackHero />
-      <TechStackExplorer />
+      <TechStackExplorer technologies={technologies} />
       <ContactCTA />
     </>
   );

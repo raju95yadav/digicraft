@@ -3,7 +3,7 @@ import {
   createSessionToken,
   getSessionCookieOptions,
   isAuthConfigured,
-  verifyAdminCredentials,
+  verifyAdminAccount,
 } from "@/lib/auth";
 import { loginSchema } from "@/lib/validators";
 
@@ -13,7 +13,7 @@ export async function POST(request: Request) {
       {
         success: false,
         error:
-          "Admin authentication is not configured. Set ADMIN_EMAIL, ADMIN_PASSWORD, and AUTH_SECRET in .env.local.",
+          "Admin authentication is not configured. Set AUTH_SECRET and ADMIN_EMAIL/ADMIN_PASSWORD in .env.local.",
       },
       { status: 503 }
     );
@@ -38,7 +38,8 @@ export async function POST(request: Request) {
   }
 
   const { email, password } = parsed.data;
-  if (!verifyAdminCredentials(email, password)) {
+  const isValid = await verifyAdminAccount(email, password);
+  if (!isValid) {
     return NextResponse.json(
       { success: false, error: "Invalid email or password." },
       { status: 401 }

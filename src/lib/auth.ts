@@ -1,6 +1,9 @@
 import crypto from "crypto";
+import { collection, getDocs, limit, query, where } from "firebase/firestore";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
+import { COLLECTIONS } from "@/lib/collections";
+import { firestoreDb, isFirebaseConfigured } from "@/lib/firebase";
 
 export const ADMIN_COOKIE_NAME = "digicraft_admin_session";
 const SESSION_TTL_SECONDS = 60 * 60 * 24 * 7;
@@ -20,11 +23,11 @@ function getAuthSecret(): string {
 }
 
 export function isAuthConfigured(): boolean {
-  return Boolean(
-    process.env.ADMIN_EMAIL?.trim() &&
-      process.env.ADMIN_PASSWORD?.trim() &&
-      (process.env.AUTH_SECRET?.trim().length ?? 0) >= 16
+  const hasSecret = (process.env.AUTH_SECRET?.trim().length ?? 0) >= 16;
+  const hasEnvAdmin = Boolean(
+    process.env.ADMIN_EMAIL?.trim() && process.env.ADMIN_PASSWORD?.trim()
   );
+  return hasSecret && (hasEnvAdmin || isFirebaseConfigured());
 }
 
 function safeEqual(a: string, b: string): boolean {
@@ -32,6 +35,22 @@ function safeEqual(a: string, b: string): boolean {
   const bufB = Buffer.from(b, "utf8");
   if (bufA.length !== bufB.length) return false;
   return crypto.timingSafeEqual(bufA, bufB);
+}
+
+export function hashPassword(password: string): string {
+  const salt = crypto.randomBytes(16).toString("hex");
+  const hash = crypto.scryptSync(password, salt, 64).toString("hex");
+  return `${salt}:${hash}`;
+}
+
+export function verifyPasswordHash(
+  password: string,
+  storedHash: string
+): boolean {
+  const [salt, key] = storedHash.split(":");
+  if (!salt || !key) return false;
+  const derived = crypto.scryptSync(password, salt, 64).toString("hex");
+  return safeEqual(derived, key);
 }
 
 export function verifyAdminCredentials(email: string, password: string): boolean {
@@ -46,6 +65,35 @@ export function verifyAdminCredentials(email: string, password: string): boolean
     safeEqual(email.trim().toLowerCase(), configuredEmail.toLowerCase()) &&
     safeEqual(password, configuredPassword)
   );
+}
+
+export async function verifyAdminAccount(
+  email: string,
+  password: string
+): Promise<boolean> {
+  if (verifyAdminCredentials(email, password)) {
+    return true;
+  }
+
+  if (!isFirebaseConfigured()) {
+    return false;
+  }
+
+  try {
+    const q = query(
+      collection(firestoreDb, COLLECTIONS.USERS),
+      where("email", "==", email.trim().toLowerCase()),
+      limit(1)
+    );
+    const snapshot = await getDocs(q);
+    if (snapshot.empty) return false;
+
+    const user = snapshot.docs[0].data();
+    if (typeof user.passwordHash !== "string") return false;
+    return verifyPasswordHash(password, user.passwordHash);
+  } catch {
+    return false;
+  }
 }
 
 function signPayload(encodedPayload: string, secret: string): string {

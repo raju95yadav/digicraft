@@ -8,11 +8,12 @@ import {
 } from "firebase/firestore";
 import { NextResponse } from "next/server";
 import { requireAdminApi } from "@/lib/auth";
+import { COLLECTIONS } from "@/lib/collections";
 import { escapeHtml, isResendConfigured, sendResendEmail } from "@/lib/email";
 import { firestoreDb, isFirebaseConfigured } from "@/lib/firebase";
 import { contactSchema } from "@/lib/validators";
 
-const COLLECTION = "contact_messages";
+const COLLECTION = COLLECTIONS.CONTACT_MESSAGES;
 
 export async function GET() {
   const authError = await requireAdminApi();

@@ -13,7 +13,13 @@ import {
   type TechCategoryFilter,
 } from "@/utils/tech-stack-data";
 
-export function TechStackExplorer() {
+interface TechStackExplorerProps {
+  technologies?: typeof TECH_STACK_ITEMS;
+}
+
+export function TechStackExplorer({
+  technologies = TECH_STACK_ITEMS,
+}: TechStackExplorerProps) {
   const [selectedCategory, setSelectedCategory] =
     useState<TechCategoryFilter>("All");
   const [searchQuery, setSearchQuery] = useState("");
@@ -21,7 +27,7 @@ export function TechStackExplorer() {
   const filteredItems = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
 
-    return TECH_STACK_ITEMS.filter((item) => {
+    return technologies.filter((item) => {
       const matchesCategory =
         selectedCategory === "All" || item.category === selectedCategory;
 
@@ -35,7 +41,7 @@ export function TechStackExplorer() {
         item.level.toLowerCase().includes(query)
       );
     });
-  }, [selectedCategory, searchQuery]);
+  }, [technologies, selectedCategory, searchQuery]);
 
   const resetFilters = () => {
     setSelectedCategory("All");
@@ -115,7 +121,7 @@ export function TechStackExplorer() {
             <span className="font-semibold text-foreground">
               {filteredItems.length}
             </span>{" "}
-            of {TECH_STACK_ITEMS.length} technologies
+            of {technologies.length} technologies
           </p>
 
           {(selectedCategory !== "All" || searchQuery) && (
