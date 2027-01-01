@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ContactCTA } from "@/components/home/ContactCTA";
 import { ProjectsExplorer } from "@/components/projects/ProjectsExplorer";
 import { ProjectsHero } from "@/components/projects/ProjectsHero";
-import { PROJECTS_LIST } from "@/utils/projects-data";
+import { getProjectsData } from "@/lib/data-service";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -10,11 +10,13 @@ export const metadata: Metadata = {
     "Explore DigiCraft's engineering portfolio across fintech, AI & SaaS, e-commerce, cloud infrastructure, and edtech.",
 };
 
-export default function ProjectsPage() {
+export default async function ProjectsPage() {
+  const projects = await getProjectsData();
+
   return (
     <>
       <ProjectsHero />
-      <ProjectsExplorer projects={PROJECTS_LIST} />
+      <ProjectsExplorer projects={projects} />
       <ContactCTA />
     </>
   );

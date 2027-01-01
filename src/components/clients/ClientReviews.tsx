@@ -5,9 +5,13 @@ import { motion } from "framer-motion";
 import { Quote, Star } from "lucide-react";
 import { Container } from "@/components/shared/Container";
 import { SectionHeading } from "@/components/shared/SectionHeading";
-import { CLIENT_REVIEWS } from "@/utils/clients-data";
+import { CLIENT_REVIEWS, type ClientReviewItem } from "@/utils/clients-data";
 
-export function ClientReviews() {
+interface ClientReviewsProps {
+  reviews?: ClientReviewItem[];
+}
+
+export function ClientReviews({ reviews = CLIENT_REVIEWS }: ClientReviewsProps) {
   return (
     <section className="section-padding border-t border-border/60 bg-card/20">
       <Container>
@@ -18,7 +22,7 @@ export function ClientReviews() {
         />
 
         <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {CLIENT_REVIEWS.map((review, index) => (
+          {reviews.map((review, index) => (
             <motion.article
               key={review.id}
               initial={{ opacity: 0, y: 18 }}

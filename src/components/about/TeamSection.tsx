@@ -4,9 +4,13 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { Container } from "@/components/shared/Container";
 import { SectionHeading } from "@/components/shared/SectionHeading";
-import { TEAM_MEMBERS } from "@/utils/about-data";
+import { TEAM_MEMBERS, type TeamMember } from "@/utils/about-data";
 
-export function TeamSection() {
+interface TeamSectionProps {
+  members?: TeamMember[];
+}
+
+export function TeamSection({ members = TEAM_MEMBERS }: TeamSectionProps) {
   return (
     <section className="section-padding border-t border-border/60">
       <Container>
@@ -17,7 +21,7 @@ export function TeamSection() {
         />
 
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {TEAM_MEMBERS.map((member, index) => (
+          {members.map((member, index) => (
             <motion.div
               key={member.id}
               initial={{ opacity: 0, y: 20 }}

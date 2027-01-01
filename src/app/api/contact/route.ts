@@ -1,20 +1,38 @@
 import { NextResponse } from "next/server";
+import { requireAdminApi } from "@/lib/auth";
+import { connectToDatabase, isDatabaseConfigured } from "@/lib/mongodb";
+import { contactSchema } from "@/lib/validators";
+import { ContactMessageModel } from "@/models/ContactMessage";
 
-interface ContactRequestBody {
-  name?: string;
-  email?: string;
-  phone?: string;
-  subject?: string;
-  message?: string;
-}
+export async function GET() {
+  const authError = await requireAdminApi();
+  if (authError) return authError;
 
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-export async function POST(request: Request) {
-  let body: ContactRequestBody;
+  if (!isDatabaseConfigured()) {
+    return NextResponse.json(
+      { success: false, error: "MONGODB_URI is not configured." },
+      { status: 503 }
+    );
+  }
 
   try {
-    body = (await request.json()) as ContactRequestBody;
+    await connectToDatabase();
+    const messages = await ContactMessageModel.find()
+      .sort({ createdAt: -1 })
+      .lean();
+    return NextResponse.json({ success: true, data: messages });
+  } catch {
+    return NextResponse.json(
+      { success: false, error: "Failed to fetch contact messages." },
+      { status: 500 }
+    );
+  }
+}
+
+export async function POST(request: Request) {
+  let body: unknown;
+  try {
+    body = await request.json();
   } catch {
     return NextResponse.json(
       { success: false, error: "Invalid JSON request body." },
@@ -22,31 +40,15 @@ export async function POST(request: Request) {
     );
   }
 
-  const name = body.name?.trim() ?? "";
-  const email = body.email?.trim() ?? "";
-  const phone = body.phone?.trim() ?? "";
-  const subject = body.subject?.trim() ?? "";
-  const message = body.message?.trim() ?? "";
-
-  const fieldErrors: Record<string, string> = {};
-
-  if (name.length < 2) {
-    fieldErrors.name = "Please enter your full name (at least 2 characters).";
-  }
-  if (!EMAIL_REGEX.test(email)) {
-    fieldErrors.email = "Please enter a valid email address.";
-  }
-  if (phone.length < 7) {
-    fieldErrors.phone = "Please enter a valid phone number.";
-  }
-  if (subject.length < 3) {
-    fieldErrors.subject = "Please enter a brief subject.";
-  }
-  if (message.length < 10) {
-    fieldErrors.message = "Please enter a message (at least 10 characters).";
-  }
-
-  if (Object.keys(fieldErrors).length > 0) {
+  const parsed = contactSchema.safeParse(body);
+  if (!parsed.success) {
+    const fieldErrors: Record<string, string> = {};
+    for (const issue of parsed.error.issues) {
+      const key = String(issue.path[0] || "form");
+      if (!fieldErrors[key]) {
+        fieldErrors[key] = issue.message;
+      }
+    }
     return NextResponse.json(
       {
         success: false,
@@ -57,12 +59,32 @@ export async function POST(request: Request) {
     );
   }
 
-  return NextResponse.json(
-    {
-      success: false,
-      error:
-        "Contact submission backend is not connected yet. Wire your database or email service in src/app/api/contact/route.ts.",
-    },
-    { status: 503 }
-  );
+  if (!isDatabaseConfigured()) {
+    return NextResponse.json(
+      {
+        success: false,
+        error:
+          "Database is not configured yet. Set MONGODB_URI in .env.local to store contact inquiries.",
+      },
+      { status: 503 }
+    );
+  }
+
+  try {
+    await connectToDatabase();
+    const created = await ContactMessageModel.create(parsed.data);
+    return NextResponse.json(
+      {
+        success: true,
+        message: "Thank you! Your inquiry has been received.",
+        data: { id: created._id },
+      },
+      { status: 201 }
+    );
+  } catch {
+    return NextResponse.json(
+      { success: false, error: "Failed to save your inquiry." },
+      { status: 500 }
+    );
+  }
 }

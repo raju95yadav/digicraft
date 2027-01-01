@@ -6,6 +6,7 @@ import { GoalsValues } from "@/components/about/GoalsValues";
 import { MissionVision } from "@/components/about/MissionVision";
 import { TeamSection } from "@/components/about/TeamSection";
 import { ContactCTA } from "@/components/home/ContactCTA";
+import { getTeamMembersData } from "@/lib/data-service";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -13,14 +14,16 @@ export const metadata: Metadata = {
     "Learn about DigiCraft's mission, vision, engineering values, timeline, and team.",
 };
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const members = await getTeamMembersData();
+
   return (
     <>
       <AboutHero />
       <MissionVision />
       <GoalsValues />
       <CompanyTimeline />
-      <TeamSection />
+      <TeamSection members={members} />
       <ClientSatisfaction />
       <ContactCTA />
     </>

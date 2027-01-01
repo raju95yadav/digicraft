@@ -10,15 +10,20 @@ import {
   SERVICE_CATEGORIES,
   SERVICES_LIST,
   type ServiceCategory,
+  type ServiceDetail,
 } from "@/utils/services-data";
 
-export function ServicesGrid() {
+interface ServicesGridProps {
+  services?: ServiceDetail[];
+}
+
+export function ServicesGrid({ services = SERVICES_LIST }: ServicesGridProps) {
   const [activeCategory, setActiveCategory] = useState<ServiceCategory>("All");
 
   const filteredServices =
     activeCategory === "All"
-      ? SERVICES_LIST
-      : SERVICES_LIST.filter((service) => service.category === activeCategory);
+      ? services
+      : services.filter((service) => service.category === activeCategory);
 
   return (
     <section
