@@ -4,39 +4,54 @@ import { getAuth, type Auth } from "firebase/auth";
 import { getFirestore, type Firestore } from "firebase/firestore";
 import { getStorage, type FirebaseStorage } from "firebase/storage";
 
-const firebaseConfig = {
-  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
-  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
-  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
-  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
-  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
-  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
-  measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID,
-};
-
-export function isFirebaseConfigured(): boolean {
-  return Boolean(
-    process.env.NEXT_PUBLIC_FIREBASE_API_KEY?.trim() &&
-      process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID?.trim()
-  );
+function getFirebaseConfig() {
+  return {
+    apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY?.trim(),
+    authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN?.trim(),
+    projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID?.trim(),
+    storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET?.trim(),
+    messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID?.trim(),
+    appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID?.trim(),
+    measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID?.trim(),
+  };
 }
 
-function createFirebaseApp(): FirebaseApp {
+export function isFirebaseConfigured(): boolean {
+  const config = getFirebaseConfig();
+  return Boolean(config.apiKey && config.projectId);
+}
+
+export function getFirebaseApp(): FirebaseApp {
   if (getApps().length > 0) {
     return getApp();
   }
-  return initializeApp(firebaseConfig);
+  const config = getFirebaseConfig();
+  if (!config.apiKey || !config.projectId) {
+    throw new Error("Firebase environment variables are not configured.");
+  }
+  return initializeApp(config);
 }
 
-export const firebaseApp: FirebaseApp = createFirebaseApp();
-export const firebaseAuth: Auth = getAuth(firebaseApp);
-export const firestoreDb: Firestore = getFirestore(firebaseApp);
-export const firebaseStorage: FirebaseStorage = getStorage(firebaseApp);
+export function getFirebaseAuth(): Auth {
+  return getAuth(getFirebaseApp());
+}
+
+export function getFirestoreDb(): Firestore {
+  return getFirestore(getFirebaseApp());
+}
+
+export function getFirebaseStorage(): FirebaseStorage {
+  return getStorage(getFirebaseApp());
+}
+
+export const firestoreDb: Firestore = isFirebaseConfigured()
+  ? getFirestore(getFirebaseApp())
+  : (null as unknown as Firestore);
 
 export async function getFirebaseAnalytics(): Promise<Analytics | null> {
-  if (typeof window === "undefined") {
+  if (typeof window === "undefined" || !isFirebaseConfigured()) {
     return null;
   }
   const supported = await isSupported();
-  return supported ? getAnalytics(firebaseApp) : null;
+  return supported ? getAnalytics(getFirebaseApp()) : null;
 }
