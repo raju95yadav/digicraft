@@ -13,10 +13,11 @@ export const metadata = createPageMetadata({
 
 export default async function ProductsPage() {
   const products = await getProductsData();
+  const liveCount = products.filter((p) => p.status === "Live").length;
 
   return (
     <>
-      <ProductsHero />
+      <ProductsHero totalCount={products.length} liveCount={liveCount} />
       <ProductsExplorer products={products} />
       <ContactCTA />
     </>

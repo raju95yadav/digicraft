@@ -8,24 +8,12 @@ import {
 } from "firebase/firestore";
 import { COLLECTIONS } from "@/lib/collections";
 import { firestoreDb, isFirebaseConfigured } from "@/lib/firebase";
-import { TEAM_MEMBERS, type TeamMember } from "@/utils/about-data";
-import { CLIENT_REVIEWS, type ClientReviewItem } from "@/utils/clients-data";
-import { PRODUCTS_LIST, type ProductRecord } from "@/utils/products-data";
-import {
-  getProjectBySlug,
-  PROJECTS_LIST,
-  type ProjectRecord,
-} from "@/utils/projects-data";
-import {
-  getServiceBySlug,
-  SERVICES_LIST,
-  type ServiceDetail,
-  type ServiceIconName,
-} from "@/utils/services-data";
-import {
-  TECH_STACK_ITEMS,
-  type TechStackItem,
-} from "@/utils/tech-stack-data";
+import type { TeamMember } from "@/utils/about-data";
+import type { ClientReviewItem } from "@/utils/clients-data";
+import type { ProductRecord } from "@/utils/products-data";
+import type { ProjectRecord } from "@/utils/projects-data";
+import type { ServiceDetail, ServiceIconName } from "@/utils/services-data";
+import type { TechStackItem } from "@/utils/tech-stack-data";
 
 export interface BlogPostRecord {
   id: string;
@@ -41,7 +29,7 @@ export interface BlogPostRecord {
 
 export async function getProductsData(): Promise<ProductRecord[]> {
   "use cache";
-  if (!isFirebaseConfigured()) return PRODUCTS_LIST;
+  if (!isFirebaseConfigured()) return [];
 
   try {
     const q = query(
@@ -49,7 +37,7 @@ export async function getProductsData(): Promise<ProductRecord[]> {
       orderBy("createdAt", "desc")
     );
     const snapshot = await getDocs(q);
-    if (snapshot.empty) return PRODUCTS_LIST;
+    if (snapshot.empty) return [];
 
     return snapshot.docs.map((item) => {
       const doc = item.data();
@@ -69,13 +57,13 @@ export async function getProductsData(): Promise<ProductRecord[]> {
       };
     });
   } catch {
-    return PRODUCTS_LIST;
+    return [];
   }
 }
 
 export async function getProjectsData(): Promise<ProjectRecord[]> {
   "use cache";
-  if (!isFirebaseConfigured()) return PROJECTS_LIST;
+  if (!isFirebaseConfigured()) return [];
 
   try {
     const q = query(
@@ -83,7 +71,7 @@ export async function getProjectsData(): Promise<ProjectRecord[]> {
       orderBy("createdAt", "desc")
     );
     const snapshot = await getDocs(q);
-    if (snapshot.empty) return PROJECTS_LIST;
+    if (snapshot.empty) return [];
 
     return snapshot.docs.map((item) => {
       const doc = item.data();
@@ -105,7 +93,7 @@ export async function getProjectsData(): Promise<ProjectRecord[]> {
       };
     });
   } catch {
-    return PROJECTS_LIST;
+    return [];
   }
 }
 
@@ -113,7 +101,7 @@ export async function getProjectDetailBySlug(
   slug: string
 ): Promise<ProjectRecord | undefined> {
   "use cache";
-  if (!isFirebaseConfigured()) return getProjectBySlug(slug);
+  if (!isFirebaseConfigured()) return undefined;
 
   try {
     const q = query(
@@ -122,7 +110,7 @@ export async function getProjectDetailBySlug(
       limit(1)
     );
     const snapshot = await getDocs(q);
-    if (snapshot.empty) return getProjectBySlug(slug);
+    if (snapshot.empty) return undefined;
 
     const item = snapshot.docs[0];
     const doc = item.data();
@@ -143,13 +131,13 @@ export async function getProjectDetailBySlug(
       featured: Boolean(doc.featured),
     };
   } catch {
-    return getProjectBySlug(slug);
+    return undefined;
   }
 }
 
 export async function getServicesData(): Promise<ServiceDetail[]> {
   "use cache";
-  if (!isFirebaseConfigured()) return SERVICES_LIST;
+  if (!isFirebaseConfigured()) return [];
 
   try {
     const q = query(
@@ -157,7 +145,7 @@ export async function getServicesData(): Promise<ServiceDetail[]> {
       orderBy("createdAt", "asc")
     );
     const snapshot = await getDocs(q);
-    if (snapshot.empty) return SERVICES_LIST;
+    if (snapshot.empty) return [];
 
     return snapshot.docs.map((item) => {
       const doc = item.data();
@@ -181,7 +169,7 @@ export async function getServicesData(): Promise<ServiceDetail[]> {
       };
     });
   } catch {
-    return SERVICES_LIST;
+    return [];
   }
 }
 
@@ -189,7 +177,7 @@ export async function getServiceDetailBySlug(
   slug: string
 ): Promise<ServiceDetail | undefined> {
   "use cache";
-  if (!isFirebaseConfigured()) return getServiceBySlug(slug);
+  if (!isFirebaseConfigured()) return undefined;
 
   try {
     const q = query(
@@ -198,7 +186,7 @@ export async function getServiceDetailBySlug(
       limit(1)
     );
     const snapshot = await getDocs(q);
-    if (snapshot.empty) return getServiceBySlug(slug);
+    if (snapshot.empty) return undefined;
 
     const item = snapshot.docs[0];
     const doc = item.data();
@@ -221,13 +209,13 @@ export async function getServiceDetailBySlug(
       useCases: Array.isArray(doc.useCases) ? doc.useCases.map(String) : [],
     };
   } catch {
-    return getServiceBySlug(slug);
+    return undefined;
   }
 }
 
 export async function getTechnologiesData(): Promise<TechStackItem[]> {
   "use cache";
-  if (!isFirebaseConfigured()) return TECH_STACK_ITEMS;
+  if (!isFirebaseConfigured()) return [];
 
   try {
     const q = query(
@@ -235,7 +223,7 @@ export async function getTechnologiesData(): Promise<TechStackItem[]> {
       orderBy("createdAt", "desc")
     );
     const snapshot = await getDocs(q);
-    if (snapshot.empty) return TECH_STACK_ITEMS;
+    if (snapshot.empty) return [];
 
     return snapshot.docs.map((item) => {
       const doc = item.data();
@@ -250,13 +238,13 @@ export async function getTechnologiesData(): Promise<TechStackItem[]> {
       };
     });
   } catch {
-    return TECH_STACK_ITEMS;
+    return [];
   }
 }
 
 export async function getTestimonialsData(): Promise<ClientReviewItem[]> {
   "use cache";
-  if (!isFirebaseConfigured()) return CLIENT_REVIEWS;
+  if (!isFirebaseConfigured()) return [];
 
   try {
     const q = query(
@@ -264,7 +252,7 @@ export async function getTestimonialsData(): Promise<ClientReviewItem[]> {
       orderBy("createdAt", "desc")
     );
     const snapshot = await getDocs(q);
-    if (snapshot.empty) return CLIENT_REVIEWS;
+    if (snapshot.empty) return [];
 
     return snapshot.docs.map((item) => {
       const doc = item.data();
@@ -280,13 +268,13 @@ export async function getTestimonialsData(): Promise<ClientReviewItem[]> {
       };
     });
   } catch {
-    return CLIENT_REVIEWS;
+    return [];
   }
 }
 
 export async function getTeamMembersData(): Promise<TeamMember[]> {
   "use cache";
-  if (!isFirebaseConfigured()) return TEAM_MEMBERS;
+  if (!isFirebaseConfigured()) return [];
 
   try {
     const q = query(
@@ -294,7 +282,7 @@ export async function getTeamMembersData(): Promise<TeamMember[]> {
       orderBy("order", "asc")
     );
     const snapshot = await getDocs(q);
-    if (snapshot.empty) return TEAM_MEMBERS;
+    if (snapshot.empty) return [];
 
     return snapshot.docs.map((item) => {
       const doc = item.data();
@@ -308,7 +296,7 @@ export async function getTeamMembersData(): Promise<TeamMember[]> {
       };
     });
   } catch {
-    return TEAM_MEMBERS;
+    return [];
   }
 }
 

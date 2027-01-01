@@ -66,24 +66,24 @@ export const ABOUT_INTRO = {
 
 export const ABOUT_STATS: StatItem[] = [
   {
-    value: "40+",
-    label: "Products Shipped",
-    detail: "Placeholder sample metric across web, mobile & AI",
-  },
-  {
     value: "99.9%",
     label: "Uptime Target",
     detail: "Cloud-native architectures built for resilience",
   },
   {
-    value: "96%",
-    label: "Client Retention",
-    detail: "Sample partnership continuity rate",
-  },
-  {
     value: "24h",
     label: "Response SLA",
     detail: "Dedicated engineering communication",
+  },
+  {
+    value: "100%",
+    label: "Code Ownership",
+    detail: "Full repository and IP handoff",
+  },
+  {
+    value: "2-Week",
+    label: "Sprint Cadence",
+    detail: "Iterative milestone delivery",
   },
 ];
 
@@ -208,49 +208,7 @@ export const COMPANY_TIMELINE: TimelineEntry[] = [
   },
 ];
 
-export const TEAM_MEMBERS: TeamMember[] = [
-  {
-    id: "tm-1",
-    name: "Aarav Sharma",
-    role: "Founder & Principal Architect (Sample)",
-    bio: "Leads system architecture, distributed cloud design, and technical strategy across client engagements.",
-    avatarUrl: "/team/avatar-1.svg",
-    specialty: "System Architecture",
-  },
-  {
-    id: "tm-2",
-    name: "Riya Nair",
-    role: "Head of Product Design (Sample)",
-    bio: "Shapes design systems, interaction patterns, and accessible user journeys across web and mobile.",
-    avatarUrl: "/team/avatar-2.svg",
-    specialty: "Design Systems",
-  },
-  {
-    id: "tm-3",
-    name: "Kabir Verma",
-    role: "Lead AI & Backend Engineer (Sample)",
-    bio: "Designs retrieval pipelines, structured LLM workflows, and high-throughput API services.",
-    avatarUrl: "/team/avatar-3.svg",
-    specialty: "AI & APIs",
-  },
-  {
-    id: "tm-4",
-    name: "Ananya Rao",
-    role: "Staff Frontend Engineer (Sample)",
-    bio: "Specializes in Next.js App Router, Framer Motion choreography, and Core Web Vitals optimization.",
-    avatarUrl: "/team/avatar-4.svg",
-    specialty: "Frontend & Motion",
-  },
-];
-
 export const ACHIEVEMENTS_SATISFACTION: AchievementItem[] = [
-  {
-    metric: "4.9 / 5.0",
-    title: "Client Satisfaction (Sample)",
-    description:
-      "Consistent post-launch feedback across discovery, code quality, and sprint communication.",
-    icon: "award",
-  },
   {
     metric: "95+ Score",
     title: "Performance Benchmarks",
@@ -271,5 +229,12 @@ export const ACHIEVEMENTS_SATISFACTION: AchievementItem[] = [
     description:
       "Modular starter foundations and reusable UI kits accelerate initial product launches.",
     icon: "clock",
+  },
+  {
+    metric: "24/7",
+    title: "Cloud Observability",
+    description:
+      "Automated health checks, tracing, and proactive alerting across production deployments.",
+    icon: "award",
   },
 ];

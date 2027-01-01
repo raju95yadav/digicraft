@@ -9,7 +9,6 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import {
   PRODUCT_CATEGORIES,
-  PRODUCTS_LIST,
   type ProductCategory,
   type ProductRecord,
 } from "@/utils/products-data";
@@ -19,7 +18,7 @@ interface ProductsExplorerProps {
 }
 
 export function ProductsExplorer({
-  products = PRODUCTS_LIST,
+  products = [],
 }: ProductsExplorerProps) {
   const [selectedCategory, setSelectedCategory] =
     useState<ProductCategory>("All");

@@ -6,11 +6,14 @@ import { ArrowRight, Cpu, Layers, Sparkles } from "lucide-react";
 import { Container } from "@/components/shared/Container";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { TECH_STACK_CATEGORIES, TECH_STACK_ITEMS } from "@/utils/tech-stack-data";
+import { TECH_STACK_CATEGORIES } from "@/utils/tech-stack-data";
 
-export function TechStackHero() {
+interface TechStackHeroProps {
+  techCount?: number;
+}
+
+export function TechStackHero({ techCount = 0 }: TechStackHeroProps) {
   const categoryCount = TECH_STACK_CATEGORIES.length - 1;
-  const techCount = TECH_STACK_ITEMS.length;
 
   return (
     <section className="relative overflow-hidden py-20 sm:py-28">
@@ -79,7 +82,7 @@ export function TechStackHero() {
           </div>
           <div className="glass-surface glow-border rounded-2xl p-5 text-center">
             <p className="text-gradient font-mono text-3xl font-bold">
-              {techCount}+
+              {techCount}
             </p>
             <p className="mt-1 text-xs font-medium text-muted-foreground uppercase tracking-wider">
               Production Technologies

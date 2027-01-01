@@ -9,7 +9,6 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import {
   PROJECT_CATEGORIES,
-  PROJECTS_LIST,
   type ProjectCategory,
   type ProjectRecord,
 } from "@/utils/projects-data";
@@ -19,7 +18,7 @@ interface ProjectsExplorerProps {
 }
 
 export function ProjectsExplorer({
-  projects = PROJECTS_LIST,
+  projects = [],
 }: ProjectsExplorerProps) {
   const [selectedCategory, setSelectedCategory] =
     useState<ProjectCategory>("All");

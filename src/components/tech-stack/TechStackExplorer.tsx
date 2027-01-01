@@ -9,16 +9,16 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import {
   TECH_STACK_CATEGORIES,
-  TECH_STACK_ITEMS,
   type TechCategoryFilter,
+  type TechStackItem,
 } from "@/utils/tech-stack-data";
 
 interface TechStackExplorerProps {
-  technologies?: typeof TECH_STACK_ITEMS;
+  technologies?: TechStackItem[];
 }
 
 export function TechStackExplorer({
-  technologies = TECH_STACK_ITEMS,
+  technologies = [],
 }: TechStackExplorerProps) {
   const [selectedCategory, setSelectedCategory] =
     useState<TechCategoryFilter>("All");

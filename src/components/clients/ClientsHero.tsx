@@ -6,9 +6,16 @@ import { ArrowRight, Award, Users } from "lucide-react";
 import { Container } from "@/components/shared/Container";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { CLIENT_LOGOS, CLIENT_PROFILES, CLIENT_REVIEWS } from "@/utils/clients-data";
 
-export function ClientsHero() {
+interface ClientsHeroProps {
+  reviewCount?: number;
+  companyCount?: number;
+}
+
+export function ClientsHero({
+  reviewCount = 0,
+  companyCount = 0,
+}: ClientsHeroProps) {
   return (
     <section className="relative overflow-hidden py-20 sm:py-28">
       <div className="bg-grid-pattern pointer-events-none absolute inset-0 -z-10 opacity-50" />
@@ -32,9 +39,8 @@ export function ClientsHero() {
           </h1>
 
           <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Explore sample client profiles, partner logos, and review cards
-            structured with editable placeholder data ready for CMS or database
-            integration.
+            Client partnerships, project engagements, and verified reviews stored
+            directly in our Firestore database.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
@@ -60,29 +66,21 @@ export function ClientsHero() {
             </Link>
           </div>
 
-          <div className="mx-auto mt-12 grid max-w-xl grid-cols-3 gap-4">
+          <div className="mx-auto mt-12 grid max-w-md grid-cols-2 gap-4">
             <div className="glass-surface rounded-2xl p-4">
               <p className="text-gradient font-mono text-2xl font-bold">
-                {CLIENT_LOGOS.length}
+                {companyCount}
               </p>
               <p className="mt-1 font-mono text-[11px] text-muted-foreground uppercase">
-                Sample Partners
+                Client Partners
               </p>
             </div>
             <div className="glass-surface rounded-2xl p-4">
               <p className="text-gradient font-mono text-2xl font-bold">
-                {CLIENT_PROFILES.length}
+                {reviewCount}
               </p>
               <p className="mt-1 font-mono text-[11px] text-muted-foreground uppercase">
-                Client Profiles
-              </p>
-            </div>
-            <div className="glass-surface rounded-2xl p-4">
-              <p className="text-gradient font-mono text-2xl font-bold">
-                {CLIENT_REVIEWS.length}
-              </p>
-              <p className="mt-1 font-mono text-[11px] text-muted-foreground uppercase">
-                Review Cards
+                Client Reviews
               </p>
             </div>
           </div>

@@ -1,16 +1,10 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ContactCTA } from "@/components/home/ContactCTA";
 import { ServiceDetailView } from "@/components/services/ServiceDetailView";
 import { getServiceDetailBySlug, getServicesData } from "@/lib/data-service";
 import { createPageMetadata } from "@/lib/seo";
-import { SERVICES_LIST } from "@/utils/services-data";
-
-export function generateStaticParams() {
-  return SERVICES_LIST.map((service) => ({
-    slug: service.slug,
-  }));
-}
 
 export async function generateMetadata({
   params,
@@ -29,9 +23,11 @@ export async function generateMetadata({
   });
 }
 
-export default async function ServiceDetailPage({
+async function ServiceDetailContent({
   params,
-}: PageProps<"/services/[slug]">) {
+}: {
+  params: Promise<{ slug: string }>;
+}) {
   const { slug } = await params;
   const [service, allServices] = await Promise.all([
     getServiceDetailBySlug(slug),
@@ -49,11 +45,27 @@ export default async function ServiceDetailPage({
     .slice(0, 3);
 
   return (
+    <ServiceDetailView
+      service={service}
+      relatedServices={relatedServices}
+    />
+  );
+}
+
+export default function ServiceDetailPage({
+  params,
+}: PageProps<"/services/[slug]">) {
+  return (
     <>
-      <ServiceDetailView
-        service={service}
-        relatedServices={relatedServices}
-      />
+      <Suspense
+        fallback={
+          <div className="py-24 text-center text-sm text-muted-foreground">
+            Loading service details...
+          </div>
+        }
+      >
+        <ServiceDetailContent params={params} />
+      </Suspense>
       <ContactCTA />
     </>
   );

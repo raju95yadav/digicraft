@@ -16,7 +16,7 @@ export default async function ProjectsPage() {
 
   return (
     <>
-      <ProjectsHero />
+      <ProjectsHero totalCount={projects.length} />
       <ProjectsExplorer projects={projects} />
       <ContactCTA />
     </>

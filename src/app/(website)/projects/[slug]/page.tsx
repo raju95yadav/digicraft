@@ -1,16 +1,10 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ContactCTA } from "@/components/home/ContactCTA";
 import { ProjectDetailView } from "@/components/projects/ProjectDetailView";
 import { getProjectDetailBySlug, getProjectsData } from "@/lib/data-service";
 import { createPageMetadata } from "@/lib/seo";
-import { PROJECTS_LIST } from "@/utils/projects-data";
-
-export function generateStaticParams() {
-  return PROJECTS_LIST.map((project) => ({
-    slug: project.slug,
-  }));
-}
 
 export async function generateMetadata({
   params,
@@ -29,9 +23,11 @@ export async function generateMetadata({
   });
 }
 
-export default async function ProjectDetailPage({
+async function ProjectDetailContent({
   params,
-}: PageProps<"/projects/[slug]">) {
+}: {
+  params: Promise<{ slug: string }>;
+}) {
   const { slug } = await params;
   const [project, allProjects] = await Promise.all([
     getProjectDetailBySlug(slug),
@@ -47,11 +43,27 @@ export default async function ProjectDetailPage({
     .slice(0, 3);
 
   return (
+    <ProjectDetailView
+      project={project}
+      relatedProjects={relatedProjects}
+    />
+  );
+}
+
+export default function ProjectDetailPage({
+  params,
+}: PageProps<"/projects/[slug]">) {
+  return (
     <>
-      <ProjectDetailView
-        project={project}
-        relatedProjects={relatedProjects}
-      />
+      <Suspense
+        fallback={
+          <div className="py-24 text-center text-sm text-muted-foreground">
+            Loading project case study...
+          </div>
+        }
+      >
+        <ProjectDetailContent params={params} />
+      </Suspense>
       <ContactCTA />
     </>
   );

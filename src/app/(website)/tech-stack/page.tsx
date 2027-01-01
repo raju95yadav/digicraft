@@ -16,7 +16,7 @@ export default async function TechStackPage() {
 
   return (
     <>
-      <TechStackHero />
+      <TechStackHero techCount={technologies.length} />
       <TechStackExplorer technologies={technologies} />
       <ContactCTA />
     </>

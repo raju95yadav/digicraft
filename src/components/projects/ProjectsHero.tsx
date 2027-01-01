@@ -6,9 +6,13 @@ import { ArrowRight, FolderKanban, Layers } from "lucide-react";
 import { Container } from "@/components/shared/Container";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { PROJECT_CATEGORIES, PROJECTS_LIST } from "@/utils/projects-data";
+import { PROJECT_CATEGORIES } from "@/utils/projects-data";
 
-export function ProjectsHero() {
+interface ProjectsHeroProps {
+  totalCount?: number;
+}
+
+export function ProjectsHero({ totalCount = 0 }: ProjectsHeroProps) {
   return (
     <section className="relative overflow-hidden py-20 sm:py-28">
       <div className="bg-grid-pattern pointer-events-none absolute inset-0 -z-10 opacity-50" />
@@ -32,8 +36,8 @@ export function ProjectsHero() {
           </h1>
 
           <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Explore representative architectures across fintech, AI copilots,
-            headless commerce, cloud infrastructure, and learning platforms.
+            Explore our architectures across fintech, AI copilots, headless
+            commerce, cloud infrastructure, and learning platforms.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
@@ -62,7 +66,7 @@ export function ProjectsHero() {
           <div className="mx-auto mt-12 grid max-w-xl grid-cols-3 gap-4">
             <div className="glass-surface rounded-2xl p-4">
               <p className="text-gradient font-mono text-2xl font-bold">
-                {PROJECTS_LIST.length}
+                {totalCount}
               </p>
               <p className="mt-1 font-mono text-[11px] text-muted-foreground uppercase">
                 Case Studies

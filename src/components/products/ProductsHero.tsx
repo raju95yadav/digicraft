@@ -6,11 +6,16 @@ import { ArrowRight, Layers, Sparkles } from "lucide-react";
 import { Container } from "@/components/shared/Container";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { PRODUCTS_LIST } from "@/utils/products-data";
 
-export function ProductsHero() {
-  const liveCount = PRODUCTS_LIST.filter((p) => p.status === "Live").length;
+interface ProductsHeroProps {
+  totalCount?: number;
+  liveCount?: number;
+}
 
+export function ProductsHero({
+  totalCount = 0,
+  liveCount = 0,
+}: ProductsHeroProps) {
   return (
     <section className="relative overflow-hidden py-20 sm:py-28">
       <div className="bg-grid-pattern pointer-events-none absolute inset-0 -z-10 opacity-50" />
@@ -65,7 +70,7 @@ export function ProductsHero() {
           <div className="mx-auto mt-12 grid max-w-xl grid-cols-3 gap-4">
             <div className="glass-surface rounded-2xl p-4">
               <p className="text-gradient font-mono text-2xl font-bold">
-                {PRODUCTS_LIST.length}
+                {totalCount}
               </p>
               <p className="mt-1 font-mono text-[11px] text-muted-foreground uppercase">
                 Products

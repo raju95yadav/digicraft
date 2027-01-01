@@ -8,7 +8,6 @@ import { SectionHeading } from "@/components/shared/SectionHeading";
 import { cn } from "@/lib/utils";
 import {
   SERVICE_CATEGORIES,
-  SERVICES_LIST,
   type ServiceCategory,
   type ServiceDetail,
 } from "@/utils/services-data";
@@ -17,7 +16,7 @@ interface ServicesGridProps {
   services?: ServiceDetail[];
 }
 
-export function ServicesGrid({ services = SERVICES_LIST }: ServicesGridProps) {
+export function ServicesGrid({ services = [] }: ServicesGridProps) {
   const [activeCategory, setActiveCategory] = useState<ServiceCategory>("All");
 
   const filteredServices =
@@ -71,11 +70,22 @@ export function ServicesGrid({ services = SERVICES_LIST }: ServicesGridProps) {
           })}
         </div>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {filteredServices.map((service, index) => (
-            <ServiceCard key={service.slug} service={service} index={index} />
-          ))}
-        </div>
+        {filteredServices.length === 0 ? (
+          <div className="glass-surface mx-auto mt-12 max-w-lg rounded-2xl p-8 text-center">
+            <p className="text-sm font-medium text-foreground">
+              No services found in this category.
+            </p>
+            <p className="mt-1.5 text-xs text-muted-foreground">
+              Add services in the Admin Dashboard to populate this catalog.
+            </p>
+          </div>
+        ) : (
+          <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {filteredServices.map((service, index) => (
+              <ServiceCard key={service.slug} service={service} index={index} />
+            ))}
+          </div>
+        )}
       </Container>
     </section>
   );
