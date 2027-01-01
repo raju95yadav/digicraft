@@ -1,16 +1,20 @@
-import { Container } from "@/components/shared/Container";
-import { SectionHeading } from "@/components/shared/SectionHeading";
+import type { Metadata } from "next";
+import { ContactCTA } from "@/components/home/ContactCTA";
+import { TechStackExplorer } from "@/components/tech-stack/TechStackExplorer";
+import { TechStackHero } from "@/components/tech-stack/TechStackHero";
+
+export const metadata: Metadata = {
+  title: "Tech Stack",
+  description:
+    "Explore DigiCraft's full technology ecosystem across Frontend, Mobile, Backend, Databases, Cloud, AI, Data Science, Design, Testing, Security, Messaging, CMS, Blockchain, Monitoring, and Collaboration.",
+};
 
 export default function TechStackPage() {
   return (
-    <section className="section-padding">
-      <Container>
-        <SectionHeading
-          eyebrow="Tech Stack"
-          title="Modern Cloud, Web & AI Architecture"
-          description="Built on proven, high-velocity technologies including Next.js, TypeScript, Tailwind CSS, Node.js, and cloud-native infrastructure."
-        />
-      </Container>
-    </section>
+    <>
+      <TechStackHero />
+      <TechStackExplorer />
+      <ContactCTA />
+    </>
   );
 }
