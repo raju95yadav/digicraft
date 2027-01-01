@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ContactCTA } from "@/components/home/ContactCTA";
 import { ServiceDetailView } from "@/components/services/ServiceDetailView";
 import { getServiceDetailBySlug, getServicesData } from "@/lib/data-service";
+import { createPageMetadata } from "@/lib/seo";
 import { SERVICES_LIST } from "@/utils/services-data";
 
 export function generateStaticParams() {
@@ -21,10 +22,11 @@ export async function generateMetadata({
     return { title: "Service Not Found" };
   }
 
-  return {
+  return createPageMetadata({
     title: service.title,
     description: service.shortDescription,
-  };
+    path: `/services/${service.slug}`,
+  });
 }
 
 export default async function ServiceDetailPage({

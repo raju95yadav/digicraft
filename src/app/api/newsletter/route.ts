@@ -9,6 +9,7 @@ import {
 } from "firebase/firestore";
 import { NextResponse } from "next/server";
 import { requireAdminApi } from "@/lib/auth";
+import { escapeHtml, isResendConfigured, sendResendEmail } from "@/lib/email";
 import { firestoreDb, isFirebaseConfigured } from "@/lib/firebase";
 import { newsletterSchema } from "@/lib/validators";
 
@@ -91,6 +92,17 @@ export async function POST(request: Request) {
       },
       { merge: true }
     );
+
+    if (isResendConfigured()) {
+      await sendResendEmail({
+        to: emailLower,
+        subject: "Welcome to DigiCraft Engineering Updates",
+        html: `
+          <h2>Welcome to DigiCraft</h2>
+          <p>Thanks for subscribing (${escapeHtml(emailLower)}). You will receive our monthly engineering notes and product releases.</p>
+        `,
+      }).catch(() => false);
+    }
 
     return NextResponse.json(
       {

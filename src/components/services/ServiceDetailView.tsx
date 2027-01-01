@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, CheckCircle2, Clock, DollarSign, Layers } from "lucide-react";
 import { SERVICE_ICON_MAP, ServiceCard } from "@/components/services/ServiceCard";
 import { Container } from "@/components/shared/Container";
+import { ShareButtons } from "@/components/shared/ShareButtons";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { ServiceDetail } from "@/utils/services-data";
@@ -168,6 +169,13 @@ export function ServiceDetailView({
                 >
                   View Related Work
                 </Link>
+              </div>
+
+              <div className="mt-6 border-t border-border/70 pt-5">
+                <ShareButtons
+                  title={`${service.title} — DigiCraft Services`}
+                  path={`/services/${service.slug}`}
+                />
               </div>
             </motion.aside>
           </div>

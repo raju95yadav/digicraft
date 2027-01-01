@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ContactCTA } from "@/components/home/ContactCTA";
 import { ProjectDetailView } from "@/components/projects/ProjectDetailView";
 import { getProjectDetailBySlug, getProjectsData } from "@/lib/data-service";
+import { createPageMetadata } from "@/lib/seo";
 import { PROJECTS_LIST } from "@/utils/projects-data";
 
 export function generateStaticParams() {
@@ -21,10 +22,11 @@ export async function generateMetadata({
     return { title: "Project Not Found" };
   }
 
-  return {
+  return createPageMetadata({
     title: project.title,
     description: project.summary,
-  };
+    path: `/projects/${project.slug}`,
+  });
 }
 
 export default async function ProjectDetailPage({

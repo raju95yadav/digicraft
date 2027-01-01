@@ -1,14 +1,15 @@
-import type { Metadata } from "next";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { ContactHero } from "@/components/contact/ContactHero";
 import { ContactInfo } from "@/components/contact/ContactInfo";
 import { Container } from "@/components/shared/Container";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = createPageMetadata({
   title: "Contact",
   description:
     "Get in touch with DigiCraft to discuss your web, mobile, AI, cloud, or design system project.",
-};
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (

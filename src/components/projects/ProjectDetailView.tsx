@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, CheckCircle2, ExternalLink } from "lucide-react";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import { Container } from "@/components/shared/Container";
+import { ShareButtons } from "@/components/shared/ShareButtons";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { ProjectRecord } from "@/utils/projects-data";
@@ -143,6 +144,13 @@ export function ProjectDetailView({
                     <span>Build Something Similar</span>
                     <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
                   </Link>
+                </div>
+
+                <div className="mt-6 border-t border-border/70 pt-5">
+                  <ShareButtons
+                    title={`${project.title} — DigiCraft Case Study`}
+                    path={`/projects/${project.slug}`}
+                  />
                 </div>
               </aside>
             </div>

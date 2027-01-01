@@ -8,6 +8,7 @@ import {
 } from "firebase/firestore";
 import { NextResponse } from "next/server";
 import { requireAdminApi } from "@/lib/auth";
+import { escapeHtml, isResendConfigured, sendResendEmail } from "@/lib/email";
 import { firestoreDb, isFirebaseConfigured } from "@/lib/firebase";
 import { contactSchema } from "@/lib/validators";
 
@@ -92,6 +93,28 @@ export async function POST(request: Request) {
       createdAt: serverTimestamp(),
       updatedAt: serverTimestamp(),
     });
+
+    const notifyEmail =
+      process.env.CONTACT_NOTIFICATION_EMAIL?.trim() ||
+      process.env.ADMIN_EMAIL?.trim();
+
+    if (isResendConfigured() && notifyEmail) {
+      await sendResendEmail({
+        to: notifyEmail,
+        replyTo: parsed.data.email,
+        subject: `[DigiCraft Inquiry] ${parsed.data.subject}`,
+        html: `
+          <h2>New Contact Inquiry</h2>
+          <p><strong>Name:</strong> ${escapeHtml(parsed.data.name)}</p>
+          <p><strong>Email:</strong> ${escapeHtml(parsed.data.email)}</p>
+          <p><strong>Phone:</strong> ${escapeHtml(parsed.data.phone)}</p>
+          <p><strong>Subject:</strong> ${escapeHtml(parsed.data.subject)}</p>
+          <p><strong>Message:</strong></p>
+          <p>${escapeHtml(parsed.data.message)}</p>
+        `,
+      }).catch(() => false);
+    }
+
     return NextResponse.json(
       {
         success: true,
