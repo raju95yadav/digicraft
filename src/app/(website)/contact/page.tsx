@@ -1,16 +1,31 @@
+import type { Metadata } from "next";
+import { ContactForm } from "@/components/contact/ContactForm";
+import { ContactHero } from "@/components/contact/ContactHero";
+import { ContactInfo } from "@/components/contact/ContactInfo";
 import { Container } from "@/components/shared/Container";
-import { SectionHeading } from "@/components/shared/SectionHeading";
+
+export const metadata: Metadata = {
+  title: "Contact",
+  description:
+    "Get in touch with DigiCraft to discuss your web, mobile, AI, cloud, or design system project.",
+};
 
 export default function ContactPage() {
   return (
-    <section className="section-padding">
-      <Container>
-        <SectionHeading
-          eyebrow="Contact"
-          title="Start a Project with DigiCraft"
-          description="Tell us about your product vision, timeline, and engineering goals."
-        />
-      </Container>
-    </section>
+    <>
+      <ContactHero />
+      <section className="section-padding border-t border-border/60 bg-card/20">
+        <Container>
+          <div className="grid items-start gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <ContactForm />
+            </div>
+            <div className="lg:col-span-5">
+              <ContactInfo />
+            </div>
+          </div>
+        </Container>
+      </section>
+    </>
   );
 }
