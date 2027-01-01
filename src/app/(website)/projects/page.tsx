@@ -1,16 +1,21 @@
-import { Container } from "@/components/shared/Container";
-import { SectionHeading } from "@/components/shared/SectionHeading";
+import type { Metadata } from "next";
+import { ContactCTA } from "@/components/home/ContactCTA";
+import { ProjectsExplorer } from "@/components/projects/ProjectsExplorer";
+import { ProjectsHero } from "@/components/projects/ProjectsHero";
+import { PROJECTS_LIST } from "@/utils/projects-data";
+
+export const metadata: Metadata = {
+  title: "Projects",
+  description:
+    "Explore DigiCraft's engineering portfolio across fintech, AI & SaaS, e-commerce, cloud infrastructure, and edtech.",
+};
 
 export default function ProjectsPage() {
   return (
-    <section className="section-padding">
-      <Container>
-        <SectionHeading
-          eyebrow="Projects"
-          title="Selected Case Studies"
-          description="Explore how we help high-growth startups and enterprises launch mission-critical software."
-        />
-      </Container>
-    </section>
+    <>
+      <ProjectsHero />
+      <ProjectsExplorer projects={PROJECTS_LIST} />
+      <ContactCTA />
+    </>
   );
 }
