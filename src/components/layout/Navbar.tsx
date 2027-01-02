@@ -94,7 +94,6 @@ export function Navbar() {
     >
       <Container>
         <div className="flex h-16 items-center justify-between gap-4">
-          {/* Left: Logo + Others dropdown */}
           <div className="flex items-center gap-3.5">
             <Link
               href="/"
@@ -173,7 +172,6 @@ export function Navbar() {
             </div>
           </div>
 
-          {/* Right: Main Nav + Let's Talk CTA */}
           <nav
             aria-label="Primary Navigation"
             className="hidden items-center gap-5 lg:flex xl:gap-7"
@@ -275,7 +273,6 @@ export function Navbar() {
             </Link>
           </nav>
 
-          {/* Mobile Menu Toggle */}
           <Button
             type="button"
             variant="ghost"

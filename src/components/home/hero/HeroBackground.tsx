@@ -13,10 +13,6 @@ interface Particle {
   hue: "cyan" | "indigo";
 }
 
-/**
- * Animated dark gradient, technical grid, dual spotlight beams,
- * and subtle interactive particle field for the Hero section.
- */
 export function HeroBackground() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
@@ -93,7 +89,6 @@ export function HeroBackground() {
         if (p.y < 0) p.y = height;
         if (p.y > height) p.y = 0;
 
-        // Subtle cursor attraction
         if (pointer.active) {
           const dx = pointer.x - p.x;
           const dy = pointer.y - p.y;
@@ -109,7 +104,6 @@ export function HeroBackground() {
         ctx.fillStyle = `rgba(255, 255, 255, ${p.alpha * 0.65})`;
         ctx.fill();
 
-        // Connect nearby particles delicately
         for (let j = i + 1; j < particles.length; j++) {
           const q = particles[j];
           const dx = p.x - q.x;
@@ -150,7 +144,6 @@ export function HeroBackground() {
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
     >
-      {/* Animated monochrome radial gradient mesh */}
       <motion.div
         animate={{
           scale: [1, 1.06, 1],
@@ -169,7 +162,6 @@ export function HeroBackground() {
         className="absolute right-[-10%] bottom-[-15%] h-[24rem] w-[24rem] rounded-full bg-white/8 blur-3xl"
       />
 
-      {/* Subtle monochrome Spotlight beams */}
       <svg
         className="absolute -top-24 left-0 h-[120%] w-full opacity-45"
         viewBox="0 0 1440 900"
@@ -192,16 +184,13 @@ export function HeroBackground() {
         <rect width="1440" height="900" fill="url(#hero-spotlight-right)" />
       </svg>
 
-      {/* Subtle animated technical grid with radial fade mask */}
       <div
         className="bg-grid-pattern absolute inset-0 [mask-image:radial-gradient(ellipse_75%_65%_at_50%_40%,#000_45%,transparent_100%)]"
         style={{ animation: "hero-grid-pulse 7s ease-in-out infinite" }}
       />
 
-      {/* Subtle interactive particle canvas */}
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
 
-      {/* Bottom vignette fade into next section */}
       <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-background to-transparent" />
     </div>
   );

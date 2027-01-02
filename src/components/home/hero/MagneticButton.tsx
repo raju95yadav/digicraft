@@ -11,10 +11,6 @@ interface MagneticButtonProps {
   glowColor?: "cyan" | "indigo";
 }
 
-/**
- * Magnetic hover wrapper with a glowing animated border aura.
- * Pulls slightly toward the cursor within its bounds and resets smoothly.
- */
 export function MagneticButton({
   children,
   className,
@@ -54,7 +50,6 @@ export function MagneticButton({
       style={{ x: springX, y: springY }}
       className={cn("group/magnetic relative inline-flex rounded-xl p-[1px]", className)}
     >
-      {/* Glowing animated border aura */}
       <span
         aria-hidden="true"
         className={cn(

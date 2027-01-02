@@ -53,7 +53,6 @@ export function Hero() {
 
       <Container>
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
-          {/* Left Column: Headline, Description, CTAs, Trust Indicators */}
           <div className="text-center lg:col-span-7 lg:text-left">
             <motion.div
               initial={{ opacity: 0, y: 12 }}
@@ -66,7 +65,6 @@ export function Hero() {
               <span className="ml-1 inline-flex size-1.5 rounded-full bg-brand-emerald" />
             </motion.div>
 
-            {/* Word-by-word animated headline */}
             <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl xl:text-6xl xl:leading-[1.08]">
               {HEADLINE_WORDS.map((word, index) => (
                 <motion.span
@@ -99,7 +97,6 @@ export function Hero() {
               refined design systems engineered for long-term scale.
             </motion.p>
 
-            {/* Magnetic CTAs with glowing borders */}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
@@ -133,7 +130,6 @@ export function Hero() {
               </MagneticButton>
             </motion.div>
 
-            {/* Trust Indicators */}
             <motion.div
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
@@ -159,14 +155,12 @@ export function Hero() {
             </motion.div>
           </div>
 
-          {/* Right Column: Interactive 3D Digital Object + Floating Tech Labels */}
           <div className="lg:col-span-5">
             <HeroVisual3D />
           </div>
         </div>
       </Container>
 
-      {/* Animated Scroll-Down Indicator */}
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}

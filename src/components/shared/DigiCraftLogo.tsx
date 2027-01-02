@@ -13,10 +13,6 @@ const SIZE_CLASSES = {
   lg: "size-12",
 } as const;
 
-/**
- * Custom DigiCraft "DC" monogram with interlocking D & C letterforms
- * and a glowing central pulse waveform, matching the brand mark.
- */
 export function DigiCraftLogo({
   className,
   size = "md",
@@ -59,7 +55,6 @@ export function DigiCraftLogo({
         </filter>
       </defs>
 
-      {/* Left "D" — upper & lower halves split slightly by the pulse */}
       <path
         d="M22 37V17H40C51.5 17 59 24.5 59 37"
         stroke={`url(#${gradId})`}
@@ -73,7 +68,6 @@ export function DigiCraftLogo({
         strokeLinecap="square"
       />
 
-      {/* Right interlocking "C" — open on the left-top, looping under D */}
       <path
         d="M68 17H82C93.5 17 101 24.5 101 37"
         stroke={`url(#${gradId})`}
@@ -87,7 +81,6 @@ export function DigiCraftLogo({
         strokeLinecap="square"
       />
 
-      {/* Glowing central pulse / heartbeat waveform */}
       <g filter={`url(#${glowId})`}>
         <path
           d="M5 40H26L33 33L41 47L47 40H65L72 33L80 47L86 40H115"

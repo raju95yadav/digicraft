@@ -63,10 +63,6 @@ const FLOATING_SERVICES = [
   },
 ];
 
-/**
- * Interactive 3D digital architecture core with pointer-reactive tilt,
- * orbiting rings, glassmorphic 3D cube facets, and floating service labels.
- */
 export function HeroVisual3D() {
   const stageRef = useRef<HTMLDivElement | null>(null);
 
@@ -108,18 +104,15 @@ export function HeroVisual3D() {
       className="relative mx-auto flex h-[360px] w-full max-w-[440px] items-center justify-center select-none sm:h-[420px] lg:h-[460px]"
       style={{ perspective: 1100 }}
     >
-      {/* Ambient core glow */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-8 rounded-full bg-gradient-to-tr from-white/10 via-neutral-400/8 to-white/10 blur-3xl"
       />
 
-      {/* Interactive 3D tilt container */}
       <motion.div
         style={{ rotateX, rotateY }}
         className="preserve-3d relative flex h-full w-full items-center justify-center"
       >
-        {/* Outer orbital ring 1 */}
         <div
           aria-hidden="true"
           className="preserve-3d pointer-events-none absolute h-72 w-72 rounded-full border border-white/20 sm:h-80 sm:w-80"
@@ -136,7 +129,6 @@ export function HeroVisual3D() {
           </div>
         </div>
 
-        {/* Outer orbital ring 2 */}
         <div
           aria-hidden="true"
           className="preserve-3d pointer-events-none absolute h-60 w-60 rounded-full border border-dashed border-white/25 sm:h-68 sm:w-68"
@@ -152,14 +144,12 @@ export function HeroVisual3D() {
           </div>
         </div>
 
-        {/* Central 3D Crystalline Digital Core */}
         <motion.div
           animate={{ y: [-7, 7, -7] }}
           transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
           className="preserve-3d relative flex size-36 items-center justify-center sm:size-40"
           style={{ transform: "translateZ(24px)" }}
         >
-          {/* Rotating 3D Cube Shell */}
           <motion.div
             animate={{ rotateY: [0, 360], rotateX: [18, 28, 18] }}
             transition={{
@@ -168,39 +158,32 @@ export function HeroVisual3D() {
             }}
             className="preserve-3d relative size-28 sm:size-32"
           >
-            {/* Front */}
             <div
               className="absolute inset-0 rounded-2xl border border-white/30 bg-gradient-to-br from-white/10 via-neutral-900/60 to-white/5 backdrop-blur-md shadow-[inset_0_0_24px_rgba(255,255,255,0.1)]"
               style={{ transform: "translateZ(56px)" }}
             />
-            {/* Back */}
             <div
               className="absolute inset-0 rounded-2xl border border-white/20 bg-gradient-to-br from-white/5 via-neutral-900/50 to-white/5 backdrop-blur-md"
               style={{ transform: "rotateY(180deg) translateZ(56px)" }}
             />
-            {/* Right */}
             <div
               className="absolute inset-0 rounded-2xl border border-white/25 bg-gradient-to-br from-white/10 via-neutral-900/50 to-white/5 backdrop-blur-md"
               style={{ transform: "rotateY(90deg) translateZ(56px)" }}
             />
-            {/* Left */}
             <div
               className="absolute inset-0 rounded-2xl border border-white/20 bg-gradient-to-br from-white/5 via-neutral-900/50 to-white/5 backdrop-blur-md"
               style={{ transform: "rotateY(-90deg) translateZ(56px)" }}
             />
-            {/* Top */}
             <div
               className="absolute inset-0 rounded-2xl border border-white/25 bg-white/8 backdrop-blur-md"
               style={{ transform: "rotateX(90deg) translateZ(56px)" }}
             />
-            {/* Bottom */}
             <div
               className="absolute inset-0 rounded-2xl border border-white/15 bg-white/5 backdrop-blur-md"
               style={{ transform: "rotateX(-90deg) translateZ(56px)" }}
             />
           </motion.div>
 
-          {/* Inner glowing DigiCraft core */}
           <div
             className="absolute flex size-16 items-center justify-center rounded-2xl border border-white/35 bg-[#0a0a0a]/95 p-1.5 shadow-[0_0_32px_rgba(255,255,255,0.18)] backdrop-blur-xl"
             style={{ transform: "translateZ(68px)" }}
@@ -213,7 +196,6 @@ export function HeroVisual3D() {
           </div>
         </motion.div>
 
-        {/* Floating Service Labels */}
         {FLOATING_SERVICES.map((item) => {
           const Icon = item.icon;
           return (

@@ -3,10 +3,6 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
-/**
- * Full-screen Femur-style monochrome preloader displaying "DIGICRAFT"
- * on initial site load, then smoothly fading away to reveal the page.
- */
 export function SiteLoader() {
   const [visible, setVisible] = useState(true);
 
