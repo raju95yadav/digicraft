@@ -4,64 +4,68 @@ import { useRef } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import {
   Cloud,
-  Code2,
-  ShieldCheck,
+  Globe,
+  Palette,
+  Smartphone,
   Sparkles,
-  Zap,
+  TrendingUp,
 } from "lucide-react";
 import { DigiCraftLogo } from "@/components/shared/DigiCraftLogo";
 
-const FLOATING_TECH_LABELS = [
+const FLOATING_SERVICES = [
   {
-    label: "Next.js 16",
-    sub: "Edge SSR",
-    icon: Zap,
-    position: "top-4 left-2 sm:left-0",
+    label: "Web Development",
+    icon: Globe,
+    position: "top-2 left-0 sm:-left-3",
     depth: 65,
     delay: 0,
     accent: "text-brand-cyan border-brand-cyan/35",
   },
   {
-    label: "Applied AI",
-    sub: "RAG & Agents",
-    icon: Sparkles,
-    position: "top-10 right-0 sm:-right-2",
-    depth: 80,
-    delay: 0.4,
+    label: "App Development",
+    icon: Smartphone,
+    position: "top-4 right-0 sm:-right-3",
+    depth: 78,
+    delay: 0.35,
     accent: "text-brand-indigo border-brand-indigo/35",
   },
   {
-    label: "Edge Cloud",
-    sub: "Global Mesh",
+    label: "UI/UX Design",
+    icon: Palette,
+    position: "top-1/2 -left-2 -translate-y-1/2 sm:-left-6",
+    depth: 58,
+    delay: 0.7,
+    accent: "text-fuchsia-400 border-fuchsia-500/35",
+  },
+  {
+    label: "Cloud Computing Services",
     icon: Cloud,
-    position: "bottom-16 -left-2 sm:-left-4",
-    depth: 55,
-    delay: 0.8,
+    position: "top-1/2 -right-2 -translate-y-1/2 sm:-right-6",
+    depth: 72,
+    delay: 0.5,
     accent: "text-brand-emerald border-brand-emerald/35",
   },
   {
-    label: "TypeScript",
-    sub: "End-to-End",
-    icon: Code2,
-    position: "bottom-8 right-0 sm:-right-2",
-    depth: 72,
-    delay: 1.1,
+    label: "AI/ML",
+    icon: Sparkles,
+    position: "bottom-6 left-2 sm:left-0",
+    depth: 62,
+    delay: 0.9,
     accent: "text-primary border-primary/35",
   },
   {
-    label: "Zero-Trust",
-    sub: "SOC2 Ready",
-    icon: ShieldCheck,
-    position: "-top-2 left-1/2 -translate-x-1/2",
-    depth: 50,
-    delay: 0.6,
+    label: "Digital Marketing & SEO",
+    icon: TrendingUp,
+    position: "bottom-4 right-0 sm:-right-2",
+    depth: 70,
+    delay: 1.15,
     accent: "text-brand-cyan border-brand-cyan/30",
   },
 ];
 
 /**
  * Interactive 3D digital architecture core with pointer-reactive tilt,
- * orbiting rings, glassmorphic 3D cube facets, and floating technology labels.
+ * orbiting rings, glassmorphic 3D cube facets, and floating service labels.
  */
 export function HeroVisual3D() {
   const stageRef = useRef<HTMLDivElement | null>(null);
@@ -209,8 +213,8 @@ export function HeroVisual3D() {
           </div>
         </motion.div>
 
-        {/* Floating Technology Labels */}
-        {FLOATING_TECH_LABELS.map((item) => {
+        {/* Floating Service Labels */}
+        {FLOATING_SERVICES.map((item) => {
           const Icon = item.icon;
           return (
             <motion.div
@@ -223,19 +227,14 @@ export function HeroVisual3D() {
                 ease: "easeInOut",
               }}
               style={{ transform: `translateZ(${item.depth}px)` }}
-              className={`glass-surface absolute ${item.position} flex items-center gap-2.5 rounded-xl px-3 py-2 shadow-xl shadow-black/30 transition-transform duration-300 hover:scale-105 ${item.accent}`}
+              className={`glass-surface absolute ${item.position} flex items-center gap-2 rounded-xl px-3 py-2 shadow-xl shadow-black/30 transition-transform duration-300 hover:scale-105 ${item.accent}`}
             >
               <div className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-secondary/80">
                 <Icon className="size-3.5" />
               </div>
-              <div className="leading-tight">
-                <div className="text-xs font-semibold text-foreground">
-                  {item.label}
-                </div>
-                <div className="font-mono text-[10px] text-muted-foreground">
-                  {item.sub}
-                </div>
-              </div>
+              <span className="whitespace-nowrap text-xs font-semibold text-foreground">
+                {item.label}
+              </span>
             </motion.div>
           );
         })}
