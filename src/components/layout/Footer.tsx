@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { Cpu, Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import { NewsletterForm } from "@/components/layout/NewsletterForm";
 import { Container } from "@/components/shared/Container";
+import { DigiCraftLogo } from "@/components/shared/DigiCraftLogo";
 import { SITE_CONFIG } from "@/utils/constants";
 
 const QUICK_LINKS = [
@@ -30,9 +31,7 @@ export function Footer() {
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12">
           <div className="space-y-5 lg:col-span-4">
             <Link href="/" className="inline-flex items-center gap-2.5">
-              <span className="flex size-9 items-center justify-center rounded-xl border border-brand-cyan/30 bg-primary/15 text-brand-cyan">
-                <Cpu className="size-4.5" />
-              </span>
+              <DigiCraftLogo size="md" />
               <span className="text-lg font-bold tracking-tight text-foreground">
                 {SITE_CONFIG.name}
               </span>

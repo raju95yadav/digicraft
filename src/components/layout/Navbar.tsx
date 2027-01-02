@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import { MobileMenu } from "@/components/layout/MobileMenu";
 import { Container } from "@/components/shared/Container";
+import { DigiCraftLogo } from "@/components/shared/DigiCraftLogo";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { useScrollPosition } from "@/hooks/useScrollPosition";
 import { cn } from "@/lib/utils";
@@ -109,12 +110,12 @@ export function Navbar() {
             }}
           >
             <motion.span
-              whileHover={{ rotate: 8, scale: 1.05 }}
+              whileHover={{ rotate: 4, scale: 1.06 }}
               whileTap={{ scale: 0.96 }}
               transition={{ type: "spring", stiffness: 380, damping: 22 }}
-              className="flex size-9 items-center justify-center rounded-xl border border-brand-cyan/30 bg-gradient-to-br from-primary/25 via-brand-indigo/20 to-brand-cyan/15 text-brand-cyan shadow-inner shadow-brand-cyan/10"
+              className="inline-flex"
             >
-              <Cpu className="size-4.5" />
+              <DigiCraftLogo size="md" />
             </motion.span>
             <div className="flex flex-col leading-none">
               <span className="text-base font-bold tracking-tight transition-colors group-hover:text-brand-cyan">

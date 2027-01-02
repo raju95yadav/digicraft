@@ -2,7 +2,8 @@
 
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { AlertCircle, Cpu, Loader2, Lock } from "lucide-react";
+import { AlertCircle, Loader2, Lock } from "lucide-react";
+import { DigiCraftLogo } from "@/components/shared/DigiCraftLogo";
 import { Button } from "@/components/ui/button";
 
 export function AdminLoginForm() {
@@ -46,9 +47,7 @@ export function AdminLoginForm() {
   return (
     <div className="glass-surface glow-border w-full max-w-md rounded-3xl p-8">
       <div className="flex flex-col items-center text-center">
-        <span className="flex size-12 items-center justify-center rounded-2xl border border-brand-cyan/30 bg-primary/15 text-brand-cyan">
-          <Cpu className="size-6" />
-        </span>
+        <DigiCraftLogo size="lg" className="rounded-2xl" />
         <h1 className="mt-4 text-2xl font-bold text-foreground">
           DigiCraft Admin
         </h1>

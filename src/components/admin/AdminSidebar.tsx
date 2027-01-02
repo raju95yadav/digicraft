@@ -19,6 +19,7 @@ import {
   X,
 } from "lucide-react";
 import { ADMIN_MODULES, ADMIN_NAV_MODULES, type AdminSectionId } from "@/components/admin/admin-config";
+import { DigiCraftLogo } from "@/components/shared/DigiCraftLogo";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -71,9 +72,7 @@ export function AdminSidebar({
       <div>
         <div className="flex items-center justify-between gap-2 px-2 py-2">
           <div className="flex items-center gap-2.5">
-            <span className="flex size-9 items-center justify-center rounded-xl border border-brand-cyan/30 bg-primary/15 text-brand-cyan">
-              <Cpu className="size-4.5" />
-            </span>
+            <DigiCraftLogo size="md" />
             <div className="leading-tight">
               <p className="text-sm font-bold text-foreground">DigiCraft</p>
               <p className="font-mono text-[10px] text-brand-cyan uppercase">
