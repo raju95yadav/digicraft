@@ -113,7 +113,7 @@ export function Navbar() {
                 <DigiCraftLogo size="md" />
               </motion.span>
               <div className="flex flex-col leading-none">
-                <span className="text-base font-bold tracking-tight transition-colors group-hover:text-fuchsia-400">
+                <span className="text-base font-bold tracking-tight transition-colors group-hover:text-neutral-300">
                   {SITE_CONFIG.name}
                 </span>
               </div>
@@ -192,8 +192,8 @@ export function Navbar() {
                     className={cn(
                       "text-sm font-medium whitespace-nowrap transition-colors duration-200",
                       active
-                        ? "text-purple-400"
-                        : "text-gray-300 hover:text-white"
+                        ? "text-white"
+                        : "text-neutral-400 hover:text-white"
                     )}
                   >
                     {item.label}
@@ -215,8 +215,8 @@ export function Navbar() {
                     className={cn(
                       "flex items-center gap-1 text-sm font-medium whitespace-nowrap transition-colors duration-200",
                       active || isDropdownOpen
-                        ? "text-purple-400"
-                        : "text-gray-300 hover:text-white"
+                        ? "text-white"
+                        : "text-neutral-400 hover:text-white"
                     )}
                   >
                     <span>{item.label}</span>
@@ -251,7 +251,7 @@ export function Navbar() {
                                 onClick={() => setOpenDropdown(null)}
                                 className={cn(
                                   "block rounded-lg px-3.5 py-2 text-sm font-medium transition-colors hover:bg-white/10 hover:text-white",
-                                  subActive ? "text-purple-400" : "text-gray-300"
+                                  subActive ? "text-white" : "text-neutral-400"
                                 )}
                               >
                                 {sub.label}
@@ -269,7 +269,7 @@ export function Navbar() {
             <Link
               href="/contact"
               onClick={() => setOpenDropdown(null)}
-              className="rounded-full bg-gradient-to-r from-purple-600 to-pink-600 px-5 py-2 text-sm font-semibold text-white transition-all hover:shadow-lg hover:shadow-purple-500/25"
+              className="rounded-full bg-white px-5 py-2 text-sm font-semibold text-[#0a0a0a] transition-all hover:bg-neutral-200 hover:shadow-lg hover:shadow-white/15"
             >
               Let&apos;s Talk
             </Link>

@@ -53,8 +53,8 @@ export function MobileMenu({
                     className={cn(
                       "rounded-lg px-2 py-2 text-sm font-medium transition-colors",
                       isActive
-                        ? "text-purple-400"
-                        : "text-gray-300 hover:text-white"
+                        ? "text-white"
+                        : "text-neutral-400 hover:text-white"
                     )}
                   >
                     {item.label}
@@ -78,8 +78,8 @@ export function MobileMenu({
                           className={cn(
                             "block rounded-lg px-2 py-2 text-sm font-medium transition-colors",
                             subActive
-                              ? "text-purple-400"
-                              : "text-gray-300 hover:text-white"
+                              ? "text-white"
+                              : "text-neutral-400 hover:text-white"
                           )}
                         >
                           {sub.label}
@@ -116,7 +116,7 @@ export function MobileMenu({
               <Link
                 href="/contact"
                 onClick={onClose}
-                className="flex w-full items-center justify-center rounded-full bg-gradient-to-r from-purple-600 to-pink-600 px-5 py-2.5 text-sm font-semibold text-white transition-all hover:shadow-lg hover:shadow-purple-500/25"
+                className="flex w-full items-center justify-center rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[#0a0a0a] transition-all hover:bg-neutral-200"
               >
                 Let&apos;s Talk
               </Link>

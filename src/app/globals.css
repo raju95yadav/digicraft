@@ -92,42 +92,42 @@
 }
 
 .dark {
-  --background: oklch(0.115 0.022 260);
-  --foreground: oklch(0.975 0.005 250);
-  --card: oklch(0.155 0.024 260);
-  --card-foreground: oklch(0.975 0.005 250);
-  --popover: oklch(0.15 0.024 260);
-  --popover-foreground: oklch(0.975 0.005 250);
-  --primary: oklch(0.66 0.19 252);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.205 0.025 260);
-  --secondary-foreground: oklch(0.975 0.005 250);
-  --muted: oklch(0.195 0.022 260);
-  --muted-foreground: oklch(0.7 0.02 255);
-  --accent: oklch(0.225 0.036 245);
-  --accent-foreground: oklch(0.975 0.005 250);
-  --destructive: oklch(0.65 0.22 25);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 14%);
-  --ring: oklch(0.75 0.15 205);
-  --brand-cyan: oklch(0.8 0.145 200);
-  --brand-indigo: oklch(0.64 0.22 264);
-  --brand-emerald: oklch(0.76 0.155 165);
+  --background: #0a0a0a;
+  --foreground: #fafafa;
+  --card: #111111;
+  --card-foreground: #fafafa;
+  --popover: #111111;
+  --popover-foreground: #fafafa;
+  --primary: #ffffff;
+  --primary-foreground: #0a0a0a;
+  --secondary: #181818;
+  --secondary-foreground: #fafafa;
+  --muted: #171717;
+  --muted-foreground: #9a9a9a;
+  --accent: #1f1f1f;
+  --accent-foreground: #fafafa;
+  --destructive: #ef4444;
+  --border: rgba(255, 255, 255, 0.12);
+  --input: rgba(255, 255, 255, 0.16);
+  --ring: rgba(255, 255, 255, 0.45);
+  --brand-cyan: #ffffff;
+  --brand-indigo: #d4d4d4;
+  --brand-emerald: #ffffff;
   --section-py: 5rem;
   --section-py-lg: 7rem;
-  --chart-1: oklch(0.68 0.18 250);
-  --chart-2: oklch(0.79 0.15 202);
-  --chart-3: oklch(0.62 0.2 285);
-  --chart-4: oklch(0.72 0.15 165);
-  --chart-5: oklch(0.75 0.16 45);
-  --sidebar: oklch(0.15 0.022 260);
-  --sidebar-foreground: oklch(0.975 0.005 250);
-  --sidebar-primary: oklch(0.66 0.19 252);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.205 0.025 260);
-  --sidebar-accent-foreground: oklch(0.975 0.005 250);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.75 0.15 205);
+  --chart-1: #ffffff;
+  --chart-2: #d4d4d4;
+  --chart-3: #a3a3a3;
+  --chart-4: #737373;
+  --chart-5: #525252;
+  --sidebar: #0e0e0e;
+  --sidebar-foreground: #fafafa;
+  --sidebar-primary: #ffffff;
+  --sidebar-primary-foreground: #0a0a0a;
+  --sidebar-accent: #181818;
+  --sidebar-accent-foreground: #fafafa;
+  --sidebar-border: rgba(255, 255, 255, 0.12);
+  --sidebar-ring: rgba(255, 255, 255, 0.45);
 }
 
 @layer base {
@@ -140,10 +140,7 @@
   }
 
   body {
-    @apply bg-background text-foreground selection:bg-brand-cyan/25 selection:text-foreground;
-    background-image:
-      radial-gradient(ellipse 80% 45% at 50% -10%, oklch(0.64 0.22 264 / 14%), transparent),
-      radial-gradient(ellipse 60% 35% at 85% 10%, oklch(0.8 0.145 200 / 8%), transparent);
+    @apply bg-background text-foreground selection:bg-white/20 selection:text-white;
   }
 
   h1,
@@ -181,24 +178,24 @@
   }
 
   .text-gradient {
-    @apply bg-gradient-to-r from-brand-cyan via-primary to-brand-indigo bg-clip-text text-transparent;
+    @apply bg-gradient-to-r from-white via-neutral-200 to-neutral-400 bg-clip-text text-transparent;
   }
 
   .glow-border {
-    @apply border border-border/80 transition-colors duration-300 hover:border-brand-cyan/40;
+    @apply border border-white/12 transition-colors duration-300 hover:border-white/35;
   }
 
   .btn-premium {
-    @apply relative overflow-hidden bg-gradient-to-r from-primary via-brand-indigo to-primary bg-[length:200%_100%] text-primary-foreground shadow-lg shadow-primary/25 transition-all duration-300 hover:bg-right hover:shadow-primary/40;
+    @apply relative overflow-hidden bg-white text-[#0a0a0a] shadow-lg shadow-white/10 transition-all duration-300 hover:bg-neutral-200 hover:shadow-white/20;
   }
 
   .text-gradient-animated {
     background-image: linear-gradient(
       110deg,
-      var(--brand-cyan) 0%,
-      var(--primary) 35%,
-      var(--brand-indigo) 65%,
-      var(--brand-cyan) 100%
+      #ffffff 0%,
+      #a3a3a3 45%,
+      #ffffff 70%,
+      #d4d4d4 100%
     );
     background-size: 220% auto;
     -webkit-background-clip: text;

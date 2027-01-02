@@ -58,20 +58,18 @@ export function MagneticButton({
       <span
         aria-hidden="true"
         className={cn(
-          "pointer-events-none absolute inset-0 rounded-xl opacity-60 transition-opacity duration-300 group-hover/magnetic:opacity-100",
+          "pointer-events-none absolute inset-0 rounded-xl opacity-55 transition-opacity duration-300 group-hover/magnetic:opacity-100",
           glowColor === "cyan"
-            ? "bg-gradient-to-r from-brand-cyan/60 via-primary/70 to-brand-indigo/60"
-            : "bg-gradient-to-r from-brand-indigo/50 via-brand-cyan/60 to-primary/50"
+            ? "bg-gradient-to-r from-white/70 via-neutral-400/50 to-white/70"
+            : "bg-gradient-to-r from-white/40 via-neutral-500/40 to-white/40"
         )}
       />
       <span
         aria-hidden="true"
         className={cn(
           "pointer-events-none absolute -inset-1 rounded-2xl blur-md transition-opacity duration-300",
-          hovered ? "opacity-55" : "opacity-0",
-          glowColor === "cyan"
-            ? "bg-gradient-to-r from-brand-cyan/50 via-primary/40 to-brand-indigo/50"
-            : "bg-gradient-to-r from-brand-indigo/40 via-brand-cyan/40 to-primary/40"
+          hovered ? "opacity-35" : "opacity-0",
+          "bg-gradient-to-r from-white/40 via-neutral-300/30 to-white/40"
         )}
       />
       <div className="relative z-10 inline-flex rounded-[11px]">{children}</div>

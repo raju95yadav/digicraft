@@ -106,10 +106,7 @@ export function HeroBackground() {
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle =
-          p.hue === "cyan"
-            ? `rgba(56, 189, 248, ${p.alpha})`
-            : `rgba(129, 140, 248, ${p.alpha})`;
+        ctx.fillStyle = `rgba(255, 255, 255, ${p.alpha * 0.65})`;
         ctx.fill();
 
         // Connect nearby particles delicately
@@ -119,11 +116,11 @@ export function HeroBackground() {
           const dy = p.y - q.y;
           const dist = Math.hypot(dx, dy);
           if (dist < 115) {
-            const lineAlpha = (1 - dist / 115) * 0.12;
+            const lineAlpha = (1 - dist / 115) * 0.09;
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(q.x, q.y);
-            ctx.strokeStyle = `rgba(99, 102, 241, ${lineAlpha})`;
+            ctx.strokeStyle = `rgba(255, 255, 255, ${lineAlpha})`;
             ctx.lineWidth = 0.75;
             ctx.stroke();
           }
@@ -153,41 +150,41 @@ export function HeroBackground() {
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
     >
-      {/* Animated dark radial gradient mesh */}
+      {/* Animated monochrome radial gradient mesh */}
       <motion.div
         animate={{
-          scale: [1, 1.08, 1],
-          opacity: [0.55, 0.75, 0.55],
+          scale: [1, 1.06, 1],
+          opacity: [0.35, 0.55, 0.35],
         }}
         transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute -top-40 left-1/2 h-[32rem] w-[62rem] -translate-x-1/2 rounded-full bg-gradient-to-tr from-primary/20 via-brand-indigo/15 to-brand-cyan/20 blur-3xl"
+        className="absolute -top-40 left-1/2 h-[30rem] w-[58rem] -translate-x-1/2 rounded-full bg-gradient-to-tr from-white/10 via-neutral-400/5 to-white/10 blur-3xl"
       />
       <motion.div
         animate={{
-          x: [0, 30, 0],
-          y: [0, -20, 0],
-          opacity: [0.3, 0.5, 0.3],
+          x: [0, 24, 0],
+          y: [0, -16, 0],
+          opacity: [0.2, 0.35, 0.2],
         }}
         transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute right-[-10%] bottom-[-15%] h-[26rem] w-[26rem] rounded-full bg-brand-cyan/15 blur-3xl"
+        className="absolute right-[-10%] bottom-[-15%] h-[24rem] w-[24rem] rounded-full bg-white/8 blur-3xl"
       />
 
-      {/* Aceternity-inspired Spotlight beams */}
+      {/* Subtle monochrome Spotlight beams */}
       <svg
-        className="absolute -top-24 left-0 h-[120%] w-full opacity-55"
+        className="absolute -top-24 left-0 h-[120%] w-full opacity-45"
         viewBox="0 0 1440 900"
         fill="none"
         preserveAspectRatio="none"
       >
         <defs>
           <radialGradient id="hero-spotlight-left" cx="25%" cy="15%" r="65%">
-            <stop offset="0%" stopColor="rgba(56, 189, 248, 0.22)" />
-            <stop offset="45%" stopColor="rgba(99, 102, 241, 0.08)" />
+            <stop offset="0%" stopColor="rgba(255, 255, 255, 0.14)" />
+            <stop offset="45%" stopColor="rgba(255, 255, 255, 0.04)" />
             <stop offset="100%" stopColor="transparent" />
           </radialGradient>
           <radialGradient id="hero-spotlight-right" cx="78%" cy="30%" r="55%">
-            <stop offset="0%" stopColor="rgba(99, 102, 241, 0.2)" />
-            <stop offset="50%" stopColor="rgba(56, 189, 248, 0.07)" />
+            <stop offset="0%" stopColor="rgba(255, 255, 255, 0.12)" />
+            <stop offset="50%" stopColor="rgba(255, 255, 255, 0.03)" />
             <stop offset="100%" stopColor="transparent" />
           </radialGradient>
         </defs>

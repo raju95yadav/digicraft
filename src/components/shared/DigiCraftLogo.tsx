@@ -37,17 +37,17 @@ export function DigiCraftLogo({
     >
       <defs>
         <linearGradient id={gradId} x1="12" y1="16" x2="108" y2="64" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#7C3AED" />
-          <stop offset="48%" stopColor="#C026D3" />
-          <stop offset="100%" stopColor="#FB3796" />
+          <stop offset="0%" stopColor="#FFFFFF" />
+          <stop offset="50%" stopColor="#E5E5E5" />
+          <stop offset="100%" stopColor="#A3A3A3" />
         </linearGradient>
 
         <linearGradient id={pulseGradId} x1="4" y1="40" x2="116" y2="40" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#7C3AED" stopOpacity="0" />
-          <stop offset="15%" stopColor="#8B5CF6" stopOpacity="0.95" />
-          <stop offset="50%" stopColor="#E879F9" stopOpacity="1" />
-          <stop offset="85%" stopColor="#FB3796" stopOpacity="0.95" />
-          <stop offset="100%" stopColor="#FB3796" stopOpacity="0" />
+          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0" />
+          <stop offset="15%" stopColor="#D4D4D4" stopOpacity="0.95" />
+          <stop offset="50%" stopColor="#FFFFFF" stopOpacity="1" />
+          <stop offset="85%" stopColor="#D4D4D4" stopOpacity="0.95" />
+          <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
         </linearGradient>
 
         <filter id={glowId} x="-25%" y="-25%" width="150%" height="150%">
@@ -107,14 +107,14 @@ export function DigiCraftLogo({
   return (
     <span
       className={cn(
-        "relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-xl border border-fuchsia-500/35 bg-[#0b0518] p-1 shadow-[0_0_20px_rgba(192,38,211,0.22)]",
+        "relative inline-flex shrink-0 items-center justify-center overflow-hidden rounded-xl border border-white/25 bg-[#0a0a0a] p-1 shadow-[0_0_18px_rgba(255,255,255,0.1)]",
         SIZE_CLASSES[size],
         className
       )}
     >
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-radial from-fuchsia-600/20 via-transparent to-transparent"
+        className="pointer-events-none absolute inset-0 bg-radial from-white/10 via-transparent to-transparent"
       />
       {svg}
     </span>

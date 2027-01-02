@@ -19,7 +19,7 @@ const FLOATING_SERVICES = [
     position: "top-2 left-0 sm:-left-3",
     depth: 65,
     delay: 0,
-    accent: "text-brand-cyan border-brand-cyan/35",
+    accent: "text-white border-white/20",
   },
   {
     label: "App Development",
@@ -27,7 +27,7 @@ const FLOATING_SERVICES = [
     position: "top-4 right-0 sm:-right-3",
     depth: 78,
     delay: 0.35,
-    accent: "text-brand-indigo border-brand-indigo/35",
+    accent: "text-white border-white/20",
   },
   {
     label: "UI/UX Design",
@@ -35,7 +35,7 @@ const FLOATING_SERVICES = [
     position: "top-1/2 -left-2 -translate-y-1/2 sm:-left-6",
     depth: 58,
     delay: 0.7,
-    accent: "text-fuchsia-400 border-fuchsia-500/35",
+    accent: "text-white border-white/20",
   },
   {
     label: "Cloud Computing Services",
@@ -43,7 +43,7 @@ const FLOATING_SERVICES = [
     position: "top-1/2 -right-2 -translate-y-1/2 sm:-right-6",
     depth: 72,
     delay: 0.5,
-    accent: "text-brand-emerald border-brand-emerald/35",
+    accent: "text-white border-white/20",
   },
   {
     label: "AI/ML",
@@ -51,7 +51,7 @@ const FLOATING_SERVICES = [
     position: "bottom-6 left-2 sm:left-0",
     depth: 62,
     delay: 0.9,
-    accent: "text-primary border-primary/35",
+    accent: "text-white border-white/20",
   },
   {
     label: "Digital Marketing & SEO",
@@ -59,7 +59,7 @@ const FLOATING_SERVICES = [
     position: "bottom-4 right-0 sm:-right-2",
     depth: 70,
     delay: 1.15,
-    accent: "text-brand-cyan border-brand-cyan/30",
+    accent: "text-white border-white/20",
   },
 ];
 
@@ -111,7 +111,7 @@ export function HeroVisual3D() {
       {/* Ambient core glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-8 rounded-full bg-gradient-to-tr from-primary/25 via-brand-cyan/20 to-brand-indigo/25 blur-3xl"
+        className="pointer-events-none absolute inset-8 rounded-full bg-gradient-to-tr from-white/10 via-neutral-400/8 to-white/10 blur-3xl"
       />
 
       {/* Interactive 3D tilt container */}
@@ -122,7 +122,7 @@ export function HeroVisual3D() {
         {/* Outer orbital ring 1 */}
         <div
           aria-hidden="true"
-          className="preserve-3d pointer-events-none absolute h-72 w-72 rounded-full border border-brand-cyan/25 sm:h-80 sm:w-80"
+          className="preserve-3d pointer-events-none absolute h-72 w-72 rounded-full border border-white/20 sm:h-80 sm:w-80"
           style={{
             transform: "rotateX(68deg) rotateY(-18deg) translateZ(-10px)",
           }}
@@ -131,15 +131,15 @@ export function HeroVisual3D() {
             className="h-full w-full rounded-full"
             style={{ animation: "hero-spin-slow 18s linear infinite" }}
           >
-            <span className="absolute -top-1.5 left-1/2 size-3 -translate-x-1/2 rounded-full bg-brand-cyan shadow-[0_0_16px_4px_rgba(56,189,248,0.65)]" />
-            <span className="absolute -bottom-1 left-1/2 size-2 -translate-x-1/2 rounded-full bg-brand-indigo shadow-[0_0_12px_3px_rgba(129,140,248,0.6)]" />
+            <span className="absolute -top-1.5 left-1/2 size-3 -translate-x-1/2 rounded-full bg-white shadow-[0_0_14px_3px_rgba(255,255,255,0.45)]" />
+            <span className="absolute -bottom-1 left-1/2 size-2 -translate-x-1/2 rounded-full bg-neutral-400 shadow-[0_0_10px_2px_rgba(255,255,255,0.3)]" />
           </div>
         </div>
 
         {/* Outer orbital ring 2 */}
         <div
           aria-hidden="true"
-          className="preserve-3d pointer-events-none absolute h-60 w-60 rounded-full border border-dashed border-brand-indigo/35 sm:h-68 sm:w-68"
+          className="preserve-3d pointer-events-none absolute h-60 w-60 rounded-full border border-dashed border-white/25 sm:h-68 sm:w-68"
           style={{
             transform: "rotateX(58deg) rotateY(28deg) translateZ(10px)",
           }}
@@ -148,7 +148,7 @@ export function HeroVisual3D() {
             className="h-full w-full rounded-full"
             style={{ animation: "hero-spin-reverse 22s linear infinite" }}
           >
-            <span className="absolute top-1/2 -right-1.5 size-2.5 -translate-y-1/2 rounded-full bg-primary shadow-[0_0_14px_3px_rgba(99,102,241,0.7)]" />
+            <span className="absolute top-1/2 -right-1.5 size-2.5 -translate-y-1/2 rounded-full bg-white shadow-[0_0_12px_2px_rgba(255,255,255,0.45)]" />
           </div>
         </div>
 
@@ -170,45 +170,45 @@ export function HeroVisual3D() {
           >
             {/* Front */}
             <div
-              className="absolute inset-0 rounded-2xl border border-brand-cyan/45 bg-gradient-to-br from-brand-cyan/15 via-card/60 to-brand-indigo/15 backdrop-blur-md shadow-[inset_0_0_24px_rgba(56,189,248,0.18)]"
+              className="absolute inset-0 rounded-2xl border border-white/30 bg-gradient-to-br from-white/10 via-neutral-900/60 to-white/5 backdrop-blur-md shadow-[inset_0_0_24px_rgba(255,255,255,0.1)]"
               style={{ transform: "translateZ(56px)" }}
             />
             {/* Back */}
             <div
-              className="absolute inset-0 rounded-2xl border border-brand-indigo/35 bg-gradient-to-br from-brand-indigo/15 via-card/50 to-primary/15 backdrop-blur-md"
+              className="absolute inset-0 rounded-2xl border border-white/20 bg-gradient-to-br from-white/5 via-neutral-900/50 to-white/5 backdrop-blur-md"
               style={{ transform: "rotateY(180deg) translateZ(56px)" }}
             />
             {/* Right */}
             <div
-              className="absolute inset-0 rounded-2xl border border-primary/40 bg-gradient-to-br from-primary/15 via-card/50 to-brand-cyan/15 backdrop-blur-md"
+              className="absolute inset-0 rounded-2xl border border-white/25 bg-gradient-to-br from-white/10 via-neutral-900/50 to-white/5 backdrop-blur-md"
               style={{ transform: "rotateY(90deg) translateZ(56px)" }}
             />
             {/* Left */}
             <div
-              className="absolute inset-0 rounded-2xl border border-brand-cyan/35 bg-gradient-to-br from-brand-cyan/10 via-card/50 to-brand-indigo/15 backdrop-blur-md"
+              className="absolute inset-0 rounded-2xl border border-white/20 bg-gradient-to-br from-white/5 via-neutral-900/50 to-white/5 backdrop-blur-md"
               style={{ transform: "rotateY(-90deg) translateZ(56px)" }}
             />
             {/* Top */}
             <div
-              className="absolute inset-0 rounded-2xl border border-brand-cyan/40 bg-brand-cyan/10 backdrop-blur-md"
+              className="absolute inset-0 rounded-2xl border border-white/25 bg-white/8 backdrop-blur-md"
               style={{ transform: "rotateX(90deg) translateZ(56px)" }}
             />
             {/* Bottom */}
             <div
-              className="absolute inset-0 rounded-2xl border border-brand-indigo/30 bg-brand-indigo/10 backdrop-blur-md"
+              className="absolute inset-0 rounded-2xl border border-white/15 bg-white/5 backdrop-blur-md"
               style={{ transform: "rotateX(-90deg) translateZ(56px)" }}
             />
           </motion.div>
 
           {/* Inner glowing DigiCraft core */}
           <div
-            className="absolute flex size-16 items-center justify-center rounded-2xl border border-fuchsia-500/45 bg-[#0b0518]/90 p-1.5 shadow-[0_0_36px_rgba(192,38,211,0.42)] backdrop-blur-xl"
+            className="absolute flex size-16 items-center justify-center rounded-2xl border border-white/35 bg-[#0a0a0a]/95 p-1.5 shadow-[0_0_32px_rgba(255,255,255,0.18)] backdrop-blur-xl"
             style={{ transform: "translateZ(68px)" }}
           >
             <DigiCraftLogo withBadge={false} className="size-11" />
             <span className="absolute -top-1 -right-1 flex size-2.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-emerald opacity-75" />
-              <span className="relative inline-flex size-2.5 rounded-full bg-brand-emerald" />
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-75" />
+              <span className="relative inline-flex size-2.5 rounded-full bg-white" />
             </span>
           </div>
         </motion.div>
