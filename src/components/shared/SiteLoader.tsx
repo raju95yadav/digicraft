@@ -7,17 +7,49 @@ export function SiteLoader() {
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
 
-    const duration = prefersReducedMotion ? 250 : 1150;
-    const timer = window.setTimeout(() => {
+    let minDelayDone = false;
+    let pageLoaded = document.readyState === "complete";
+
+    const tryHide = () => {
+      if (minDelayDone && pageLoaded) {
+        setVisible(false);
+      }
+    };
+
+    const minTimer = window.setTimeout(() => {
+      minDelayDone = true;
+      tryHide();
+    }, 1100);
+
+    const handleLoad = () => {
+      pageLoaded = true;
+      tryHide();
+    };
+
+    if (!pageLoaded) {
+      window.addEventListener("load", handleLoad);
+    }
+
+    const fallbackTimer = window.setTimeout(() => {
       setVisible(false);
-    }, duration);
+    }, 3000);
 
-    return () => window.clearTimeout(timer);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.clearTimeout(minTimer);
+      window.clearTimeout(fallbackTimer);
+      window.removeEventListener("load", handleLoad);
+    };
   }, []);
+
+  useEffect(() => {
+    if (!visible) {
+      document.body.style.overflow = "";
+    }
+  }, [visible]);
 
   return (
     <AnimatePresence>
@@ -32,13 +64,13 @@ export function SiteLoader() {
           role="status"
         >
           <motion.span
-            initial={{ opacity: 0.35, scale: 0.98 }}
+            initial={{ opacity: 0.4, scale: 0.98 }}
             animate={{
-              opacity: [0.4, 1, 0.65, 1],
+              opacity: [0.45, 1, 0.7, 1],
               color: ["#737373", "#FFFFFF", "#A3A3A3", "#FFFFFF"],
               scale: 1,
             }}
-            transition={{ duration: 0.95, ease: "easeInOut" }}
+            transition={{ duration: 1, ease: "easeInOut" }}
             className="text-[clamp(3rem,13vw,11rem)] font-extrabold uppercase tracking-[-0.05em] text-white"
           >
             DIGICRAFT
