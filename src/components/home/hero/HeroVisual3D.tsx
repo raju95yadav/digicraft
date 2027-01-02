@@ -5,11 +5,11 @@ import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import {
   Cloud,
   Code2,
-  Cpu,
   ShieldCheck,
   Sparkles,
   Zap,
 } from "lucide-react";
+import { DigiCraftLogo } from "@/components/shared/DigiCraftLogo";
 
 const FLOATING_TECH_LABELS = [
   {
@@ -196,12 +196,12 @@ export function HeroVisual3D() {
             />
           </motion.div>
 
-          {/* Inner glowing AI processor core */}
+          {/* Inner glowing DigiCraft core */}
           <div
-            className="absolute flex size-16 items-center justify-center rounded-2xl border border-brand-cyan/50 bg-background/80 shadow-[0_0_32px_rgba(56,189,248,0.35)] backdrop-blur-xl"
+            className="absolute flex size-16 items-center justify-center rounded-2xl border border-fuchsia-500/45 bg-[#0b0518]/90 p-1.5 shadow-[0_0_36px_rgba(192,38,211,0.42)] backdrop-blur-xl"
             style={{ transform: "translateZ(68px)" }}
           >
-            <Cpu className="size-7 text-brand-cyan" />
+            <DigiCraftLogo withBadge={false} className="size-11" />
             <span className="absolute -top-1 -right-1 flex size-2.5">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-emerald opacity-75" />
               <span className="relative inline-flex size-2.5 rounded-full bg-brand-emerald" />
