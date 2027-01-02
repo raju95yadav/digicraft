@@ -51,7 +51,7 @@ export async function getProductsData(): Promise<ProductRecord[]> {
         description: String(doc.description || ""),
         status: (doc.status || "Live") as ProductRecord["status"],
         imageUrl: String(doc.imageUrl || "/products/pixel.svg"),
-        externalUrl: String(doc.externalUrl || "https://www.digicraft.one"),
+        externalUrl: String(doc.externalUrl || "https://www.digicraft.prime"),
         techStack: Array.isArray(doc.techStack) ? doc.techStack.map(String) : [],
         features: Array.isArray(doc.features) ? doc.features.map(String) : [],
       };
@@ -88,7 +88,7 @@ export async function getProjectsData(): Promise<ProjectRecord[]> {
         impact: Array.isArray(doc.impact) ? doc.impact.map(String) : [],
         imageUrl: String(doc.imageUrl || "/projects/project-fintech.svg"),
         techStack: Array.isArray(doc.techStack) ? doc.techStack.map(String) : [],
-        liveUrl: String(doc.liveUrl || "https://www.digicraft.one"),
+        liveUrl: String(doc.liveUrl || "https://www.digicraft.prime"),
         featured: Boolean(doc.featured),
       };
     });
@@ -127,7 +127,7 @@ export async function getProjectDetailBySlug(
       impact: Array.isArray(doc.impact) ? doc.impact.map(String) : [],
       imageUrl: String(doc.imageUrl || "/projects/project-fintech.svg"),
       techStack: Array.isArray(doc.techStack) ? doc.techStack.map(String) : [],
-      liveUrl: String(doc.liveUrl || "https://www.digicraft.one"),
+      liveUrl: String(doc.liveUrl || "https://www.digicraft.prime"),
       featured: Boolean(doc.featured),
     };
   } catch {

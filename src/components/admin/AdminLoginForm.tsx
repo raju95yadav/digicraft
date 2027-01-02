@@ -70,7 +70,7 @@ export function AdminLoginForm() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="admin@digicraft.one"
+            placeholder="admin@digicraft.prime"
             className="h-11 w-full rounded-xl border border-border bg-background/70 px-4 text-sm text-foreground placeholder:text-muted-foreground focus:border-brand-cyan/60 focus:outline-none"
           />
         </div>

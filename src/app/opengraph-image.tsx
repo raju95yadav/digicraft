@@ -91,7 +91,7 @@ export default function OpenGraphImage() {
             color: "#22D3EE",
           }}
         >
-          <span>www.digicraft.one</span>
+          <span>www.digicraft.prime</span>
           <span style={{ color: "#64748B" }}>{SITE_CONFIG.location}</span>
         </div>
       </div>

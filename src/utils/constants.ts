@@ -6,8 +6,8 @@ export const SITE_CONFIG = {
   tagline: "Digicraft Prime",
   description:
     "Premium digital technology company crafting scalable web platforms, AI-powered products, cloud architectures, and high-craft user experiences.",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.digicraft.one",
-  email: "hello@digicraft.one",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://www.digicraft.prime",
+  email: "hello@digicraft.prime",
   phone: "+1 (555) 234-5678",
   location: "San Francisco • Bengaluru • Remote",
   socials: {
@@ -18,9 +18,9 @@ export const SITE_CONFIG = {
 } as const;
 
 export const OTHERS_LINKS = [
-  { label: "Careers", href: "https://career.digicraft.one" },
-  { label: "Marketplace", href: "https://marketplace.digicraft.one" },
-  { label: "Media", href: "https://media.digicraft.one" },
+  { label: "Careers", href: "https://career.digicraft.prime" },
+  { label: "Marketplace", href: "https://marketplace.digicraft.prime" },
+  { label: "Media", href: "https://media.digicraft.prime" },
 ] as const;
 
 export const NAV_LINKS: NavItem[] = [
