@@ -17,65 +17,51 @@ export const SITE_CONFIG = {
   },
 } as const;
 
+export const OTHERS_LINKS = [
+  { label: "Careers", href: "https://career.digicraft.one" },
+  { label: "Marketplace", href: "https://marketplace.digicraft.one" },
+  { label: "Media", href: "https://media.digicraft.one" },
+] as const;
+
 export const NAV_LINKS: NavItem[] = [
   { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
+  {
+    label: "Work",
+    href: "/projects",
+    children: [
+      {
+        label: "Clients",
+        href: "/clients",
+        description: "Organizations partnering with DigiCraft.",
+        icon: "shield",
+      },
+      {
+        label: "Projects",
+        href: "/projects",
+        description: "Case studies and shipped digital platforms.",
+        icon: "layers",
+      },
+    ],
+  },
   {
     label: "Services",
     href: "/services",
     children: [
       {
-        label: "Web & App Engineering",
-        href: "/services#web-engineering",
-        description: "High-performance Next.js platforms and full-stack apps.",
+        label: "All Services",
+        href: "/services",
+        description: "Web, mobile, AI/ML, cloud, and UI/UX engineering.",
         icon: "code",
       },
       {
-        label: "AI & Intelligent Systems",
-        href: "/services#ai-systems",
-        description: "Custom LLM workflows, RAG pipelines, and automation.",
+        label: "Tech Stack",
+        href: "/tech-stack",
+        description: "Frameworks, cloud platforms, and AI tooling.",
         icon: "cpu",
       },
-      {
-        label: "Cloud & DevOps",
-        href: "/services#cloud-devops",
-        description: "Resilient infrastructure, CI/CD, and edge deployments.",
-        icon: "cloud",
-      },
-      {
-        label: "Product Design Systems",
-        href: "/services#design-systems",
-        description: "Accessible UI kits, motion craft, and brand systems.",
-        icon: "palette",
-      },
     ],
   },
-  { label: "Tech Stack", href: "/tech-stack" },
-  {
-    label: "Products",
-    href: "/products",
-    children: [
-      {
-        label: "DigiFlow Studio",
-        href: "/products#digiflow",
-        description: "Visual workflow orchestration for modern product teams.",
-        icon: "layers",
-      },
-      {
-        label: "CraftAI Engine",
-        href: "/products#craftai",
-        description: "Enterprise AI gateway with observability and guardrails.",
-        icon: "sparkles",
-      },
-      {
-        label: "CloudPulse Monitor",
-        href: "/products#cloudpulse",
-        description: "Real-time edge telemetry and latency diagnostics.",
-        icon: "zap",
-      },
-    ],
-  },
-  { label: "Projects", href: "/projects" },
-  { label: "Clients", href: "/clients" },
-  { label: "Contact", href: "/contact" },
+  { label: "Products", href: "/products" },
+  { label: "Pricing", href: "/contact" },
+  { label: "About", href: "/about" },
 ];

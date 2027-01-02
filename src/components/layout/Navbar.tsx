@@ -4,50 +4,33 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import {
-  ArrowUpRight,
-  ChevronDown,
-  Cloud,
-  Code2,
-  Cpu,
-  Layers,
-  Menu,
-  Palette,
-  ShieldCheck,
-  Sparkles,
-  X,
-  Zap,
-} from "lucide-react";
+import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import { MobileMenu } from "@/components/layout/MobileMenu";
 import { Container } from "@/components/shared/Container";
 import { DigiCraftLogo } from "@/components/shared/DigiCraftLogo";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { useScrollPosition } from "@/hooks/useScrollPosition";
 import { cn } from "@/lib/utils";
-import type { NavIconName } from "@/types";
-import { NAV_LINKS, SITE_CONFIG } from "@/utils/constants";
+import type { NavItem } from "@/types";
+import { NAV_LINKS, OTHERS_LINKS, SITE_CONFIG } from "@/utils/constants";
 
-const ICON_MAP: Record<NavIconName, typeof Code2> = {
-  code: Code2,
-  cpu: Cpu,
-  cloud: Cloud,
-  palette: Palette,
-  sparkles: Sparkles,
-  layers: Layers,
-  shield: ShieldCheck,
-  zap: Zap,
-};
-
-function isRouteActive(pathname: string, href: string): boolean {
-  if (href === "/") return pathname === "/";
-  return pathname === href || pathname.startsWith(`${href}/`);
+function isItemActive(pathname: string, item: NavItem): boolean {
+  if (item.children?.length) {
+    return item.children.some(
+      (child) =>
+        pathname === child.href || pathname.startsWith(`${child.href}/`)
+    );
+  }
+  if (item.href === "/") return pathname === "/";
+  if (item.label === "Pricing") return false;
+  return pathname === item.href || pathname.startsWith(`${item.href}/`);
 }
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const closeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const navRef = useRef<HTMLElement | null>(null);
+  const headerRef = useRef<HTMLElement | null>(null);
   const pathname = usePathname();
   const { isScrolled } = useScrollPosition(16);
 
@@ -60,7 +43,10 @@ export function Navbar() {
     };
 
     const handleClickOutside = (event: MouseEvent) => {
-      if (navRef.current && !navRef.current.contains(event.target as Node)) {
+      if (
+        headerRef.current &&
+        !headerRef.current.contains(event.target as Node)
+      ) {
         setOpenDropdown(null);
       }
     };
@@ -90,8 +76,15 @@ export function Navbar() {
     }, 140);
   };
 
+  const toggleDropdown = (label: string) => {
+    setOpenDropdown((prev) => (prev === label ? null : label));
+  };
+
+  const isOthersOpen = openDropdown === "Others";
+
   return (
     <header
+      ref={headerRef}
       className={cn(
         "sticky top-0 z-50 w-full transition-all duration-300",
         isScrolled
@@ -101,179 +94,170 @@ export function Navbar() {
     >
       <Container>
         <div className="flex h-16 items-center justify-between gap-4">
-          <Link
-            href="/"
-            className="group flex shrink-0 items-center gap-2.5 text-foreground"
-            onClick={() => {
-              setMobileOpen(false);
-              setOpenDropdown(null);
-            }}
-          >
-            <motion.span
-              whileHover={{ rotate: 4, scale: 1.06 }}
-              whileTap={{ scale: 0.96 }}
-              transition={{ type: "spring", stiffness: 380, damping: 22 }}
-              className="inline-flex"
+          {/* Left: Logo + Others dropdown */}
+          <div className="flex items-center gap-3.5">
+            <Link
+              href="/"
+              className="group flex shrink-0 items-center gap-2.5 text-foreground"
+              onClick={() => {
+                setMobileOpen(false);
+                setOpenDropdown(null);
+              }}
             >
-              <DigiCraftLogo size="md" />
-            </motion.span>
-            <div className="flex flex-col leading-none">
-              <span className="text-base font-bold tracking-tight transition-colors group-hover:text-brand-cyan">
-                {SITE_CONFIG.name}
-              </span>
-              <span className="font-mono text-[10px] tracking-widest text-muted-foreground uppercase">
-                Digital Studio
-              </span>
-            </div>
-          </Link>
+              <motion.span
+                whileHover={{ rotate: 4, scale: 1.06 }}
+                whileTap={{ scale: 0.96 }}
+                transition={{ type: "spring", stiffness: 380, damping: 22 }}
+                className="inline-flex"
+              >
+                <DigiCraftLogo size="md" />
+              </motion.span>
+              <div className="flex flex-col leading-none">
+                <span className="text-base font-bold tracking-tight transition-colors group-hover:text-fuchsia-400">
+                  {SITE_CONFIG.name}
+                </span>
+              </div>
+            </Link>
 
+            <div
+              className="relative hidden md:block"
+              onMouseEnter={() => handleOpenDropdown("Others")}
+              onMouseLeave={handleCloseDropdownDelayed}
+            >
+              <button
+                type="button"
+                title="DigiCraft ecosystem"
+                aria-expanded={isOthersOpen}
+                onClick={() => toggleDropdown("Others")}
+                className="flex items-center justify-center gap-1 rounded-full border border-white/15 bg-white/8 px-3 py-1 text-xs font-medium text-foreground/90 backdrop-blur-sm transition-all hover:border-white/25 hover:bg-white/15"
+              >
+                <span>Others</span>
+                <ChevronDown
+                  className={cn(
+                    "size-3.5 transition-transform duration-200",
+                    isOthersOpen && "rotate-180"
+                  )}
+                />
+              </button>
+
+              <AnimatePresence>
+                {isOthersOpen ? (
+                  <motion.div
+                    initial={{ opacity: 0, y: 6, scale: 0.98 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 4, scale: 0.98 }}
+                    transition={{ duration: 0.16, ease: "easeOut" }}
+                    onMouseEnter={() => handleOpenDropdown("Others")}
+                    onMouseLeave={handleCloseDropdownDelayed}
+                    className="absolute left-0 z-50 mt-2 w-44 rounded-xl border border-white/15 bg-[#0a0812]/95 p-1.5 shadow-xl backdrop-blur-xl"
+                  >
+                    <ul className="space-y-0.5">
+                      {OTHERS_LINKS.map((ext) => (
+                        <li key={ext.href}>
+                          <a
+                            href={ext.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={() => setOpenDropdown(null)}
+                            className="flex items-center justify-between rounded-lg px-3 py-2 text-xs font-medium text-gray-300 transition-colors hover:bg-white/10 hover:text-white"
+                          >
+                            <span>{ext.label}</span>
+                            <ArrowUpRight className="size-3 text-muted-foreground" />
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </motion.div>
+                ) : null}
+              </AnimatePresence>
+            </div>
+          </div>
+
+          {/* Right: Main Nav + Let's Talk CTA */}
           <nav
-            ref={navRef}
             aria-label="Primary Navigation"
-            className="hidden items-center gap-0.5 lg:flex"
+            className="hidden items-center gap-5 lg:flex xl:gap-7"
           >
             {NAV_LINKS.map((item) => {
-              const active = isRouteActive(pathname, item.href);
+              const active = isItemActive(pathname, item);
               const hasDropdown = Boolean(item.children?.length);
               const isDropdownOpen = openDropdown === item.label;
 
               if (!hasDropdown) {
                 return (
                   <Link
-                    key={item.href}
+                    key={item.label}
                     href={item.href}
                     onClick={() => setOpenDropdown(null)}
                     className={cn(
-                      "group relative rounded-lg px-3 py-2 text-[13px] font-medium whitespace-nowrap transition-colors duration-200",
+                      "text-sm font-medium whitespace-nowrap transition-colors duration-200",
                       active
-                        ? "text-foreground"
-                        : "text-muted-foreground hover:bg-secondary/50 hover:text-foreground"
+                        ? "text-purple-400"
+                        : "text-gray-300 hover:text-white"
                     )}
                   >
-                    <span>{item.label}</span>
-                    {active ? (
-                      <>
-                        <motion.span
-                          layoutId="navbar-active-bg"
-                          className="absolute inset-0 -z-10 rounded-lg bg-secondary/80"
-                          transition={{
-                            type: "spring",
-                            stiffness: 380,
-                            damping: 30,
-                          }}
-                        />
-                        <motion.span
-                          layoutId="navbar-active-line"
-                          className="absolute right-2.5 bottom-1 left-2.5 h-0.5 rounded-full bg-gradient-to-r from-brand-cyan to-primary"
-                          transition={{
-                            type: "spring",
-                            stiffness: 380,
-                            damping: 30,
-                          }}
-                        />
-                      </>
-                    ) : null}
+                    {item.label}
                   </Link>
                 );
               }
 
               return (
                 <div
-                  key={item.href}
+                  key={item.label}
                   className="relative"
                   onMouseEnter={() => handleOpenDropdown(item.label)}
                   onMouseLeave={handleCloseDropdownDelayed}
                 >
-                  <div className="flex items-center">
-                    <Link
-                      href={item.href}
-                      onClick={() => setOpenDropdown(null)}
-                      aria-expanded={isDropdownOpen}
+                  <button
+                    type="button"
+                    aria-expanded={isDropdownOpen}
+                    onClick={() => toggleDropdown(item.label)}
+                    className={cn(
+                      "flex items-center gap-1 text-sm font-medium whitespace-nowrap transition-colors duration-200",
+                      active || isDropdownOpen
+                        ? "text-purple-400"
+                        : "text-gray-300 hover:text-white"
+                    )}
+                  >
+                    <span>{item.label}</span>
+                    <ChevronDown
                       className={cn(
-                        "group relative flex items-center gap-1 rounded-lg px-3 py-2 text-[13px] font-medium whitespace-nowrap transition-colors duration-200",
-                        active || isDropdownOpen
-                          ? "text-foreground"
-                          : "text-muted-foreground hover:bg-secondary/50 hover:text-foreground"
+                        "size-3.5 transition-transform duration-200",
+                        isDropdownOpen && "rotate-180"
                       )}
-                    >
-                      <span>{item.label}</span>
-                      <ChevronDown
-                        className={cn(
-                          "size-3.5 text-muted-foreground transition-transform duration-200",
-                          isDropdownOpen && "rotate-180 text-brand-cyan"
-                        )}
-                      />
-                      {active ? (
-                        <>
-                          <motion.span
-                            layoutId="navbar-active-bg"
-                            className="absolute inset-0 -z-10 rounded-lg bg-secondary/80"
-                            transition={{
-                              type: "spring",
-                              stiffness: 380,
-                              damping: 30,
-                            }}
-                          />
-                          <motion.span
-                            layoutId="navbar-active-line"
-                            className="absolute right-2.5 bottom-1 left-2.5 h-0.5 rounded-full bg-gradient-to-r from-brand-cyan to-primary"
-                            transition={{
-                              type: "spring",
-                              stiffness: 380,
-                              damping: 30,
-                            }}
-                          />
-                        </>
-                      ) : null}
-                    </Link>
-                  </div>
+                    />
+                  </button>
 
                   <AnimatePresence>
                     {isDropdownOpen && item.children ? (
                       <motion.div
-                        initial={{ opacity: 0, y: 8, scale: 0.98 }}
+                        initial={{ opacity: 0, y: 6, scale: 0.98 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: 6, scale: 0.98 }}
-                        transition={{ duration: 0.18, ease: "easeOut" }}
+                        exit={{ opacity: 0, y: 4, scale: 0.98 }}
+                        transition={{ duration: 0.16, ease: "easeOut" }}
                         onMouseEnter={() => handleOpenDropdown(item.label)}
                         onMouseLeave={handleCloseDropdownDelayed}
-                        className="glass-surface absolute top-full left-0 mt-2 w-80 rounded-2xl p-2"
+                        className="absolute top-full left-0 z-50 mt-2.5 min-w-[11.5rem] rounded-xl border border-white/15 bg-[#0a0812]/95 p-1.5 shadow-xl backdrop-blur-xl"
                       >
-                        <div className="space-y-1">
+                        <div className="space-y-0.5">
                           {item.children.map((sub) => {
-                            const Icon = ICON_MAP[sub.icon];
+                            const subActive =
+                              pathname === sub.href ||
+                              pathname.startsWith(`${sub.href}/`);
                             return (
                               <Link
                                 key={sub.href}
                                 href={sub.href}
                                 onClick={() => setOpenDropdown(null)}
-                                className="group/item flex items-start gap-3 rounded-xl p-2.5 transition-colors hover:bg-secondary/80"
+                                className={cn(
+                                  "block rounded-lg px-3.5 py-2 text-sm font-medium transition-colors hover:bg-white/10 hover:text-white",
+                                  subActive ? "text-purple-400" : "text-gray-300"
+                                )}
                               >
-                                <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg border border-border/80 bg-background/80 text-brand-cyan transition-colors group-hover/item:border-brand-cyan/40 group-hover/item:bg-primary/15">
-                                  <Icon className="size-4" />
-                                </span>
-                                <div className="min-w-0">
-                                  <p className="text-sm font-medium text-foreground transition-colors group-hover/item:text-brand-cyan">
-                                    {sub.label}
-                                  </p>
-                                  <p className="mt-0.5 line-clamp-2 text-xs leading-relaxed text-muted-foreground">
-                                    {sub.description}
-                                  </p>
-                                </div>
+                                {sub.label}
                               </Link>
                             );
                           })}
-                        </div>
-
-                        <div className="mt-2 border-t border-border/70 pt-2">
-                          <Link
-                            href={item.href}
-                            onClick={() => setOpenDropdown(null)}
-                            className="flex items-center justify-between rounded-xl px-3 py-2 text-xs font-medium text-brand-cyan transition-colors hover:bg-secondary/60"
-                          >
-                            <span>Explore all {item.label.toLowerCase()}</span>
-                            <ArrowUpRight className="size-3.5" />
-                          </Link>
                         </div>
                       </motion.div>
                     ) : null}
@@ -281,21 +265,17 @@ export function Navbar() {
                 </div>
               );
             })}
-          </nav>
 
-          <div className="hidden shrink-0 items-center gap-3 lg:flex">
             <Link
               href="/contact"
-              className={cn(
-                buttonVariants({ size: "default" }),
-                "btn-premium group h-9 gap-1.5 rounded-xl px-4 text-[13px] font-semibold"
-              )}
+              onClick={() => setOpenDropdown(null)}
+              className="rounded-full bg-gradient-to-r from-purple-600 to-pink-600 px-5 py-2 text-sm font-semibold text-white transition-all hover:shadow-lg hover:shadow-purple-500/25"
             >
-              <span>Start a Project</span>
-              <ArrowUpRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              Let&apos;s Talk
             </Link>
-          </div>
+          </nav>
 
+          {/* Mobile Menu Toggle */}
           <Button
             type="button"
             variant="ghost"
